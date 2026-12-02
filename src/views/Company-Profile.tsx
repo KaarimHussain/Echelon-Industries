@@ -2,7 +2,6 @@ import FlipbookViewer from "@/components/FlipbookViewer";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-
 export default function CompanyProfile() {
     return (
         <div className="min-h-screen w-full py-10 bg-background text-foreground overflow-x-hidden">
@@ -16,7 +15,7 @@ export default function CompanyProfile() {
                         Flip through our interactive corporate profile to learn more about our vision, projects, and industrial solutions.
                     </p>
                 </div>
-                
+
                 <div className="flex justify-center w-full mt-2 overflow-hidden">
                     <FlipbookViewer file="/dummy.pdf" />
                 </div>

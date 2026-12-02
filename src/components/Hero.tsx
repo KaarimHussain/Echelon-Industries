@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import EchIndusButton from "./Button";
 import HeroLogo from "@/assets/imgs/Hero-Logo.png";
+import HeroBg from "@/assets/imgs/hero-background.png";
 
 export default function Hero() {
     return (
@@ -12,6 +13,7 @@ export default function Hero() {
                     muted
                     loop
                     playsInline
+                    poster={HeroBg}
                     className="absolute top-0 left-0 w-full h-full object-cover"
                 >
                     <source src="https://cdn.echelonindustries.net/cdn/videos/c6b81233db5a9405_1775695564.mp4" type="video/mp4" />
@@ -43,7 +45,7 @@ export default function Hero() {
                             transition={{ duration: 0.6, delay: 0.4 }}
                             className="text-lg text-primary-foreground"
                         >
-                            Empowering industries with cutting-edge fire protection systems, automation, and safety solutions to secure your operations and drive excellence—Echelon Industries is your partner in reliability, innovation, and industrial success.
+                            Empowering industries with cutting edge fire protection systems, automation, and safety solutions to secure your operations and drive excellence. Echelon Industries is your partner in reliability, innovation, and industrial success.
                         </motion.p>
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}

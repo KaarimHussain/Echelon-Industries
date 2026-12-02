@@ -13,6 +13,7 @@ const footerMenuData = {
     ],
     secondaryMenu: [
         { title: "Our Projects", link: "/projects" },
+        { title: "Blog", link: "/blog" },
         { title: "Contact Us", link: "/contact" }
     ]
 };
@@ -64,7 +65,7 @@ export default function Footer() {
                             />
                         </div>
                         <p className="text-sm md:text-base text-gray-300 leading-relaxed">
-                            Empowering industries with cutting-edge fire protection systems, automation, and safety solutions to secure your operations and drive excellence—Echelon Industries is your partner in reliability, innovation, and industrial success.
+                            Empowering industries with cutting edge fire protection systems, automation, and safety solutions to secure your operations and drive excellence. Echelon Industries is your partner in reliability, innovation, and industrial success.
                         </p>
                     </div>
 

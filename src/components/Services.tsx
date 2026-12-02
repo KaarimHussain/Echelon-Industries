@@ -79,10 +79,10 @@ export default function Services() {
                         </div>
                         <div className="flex flex-col justify-center items-start w-full gap-4 mt-6 md:mt-0">
                             <p className="text-base md:text-lg font-medium text-secondary-foreground">
-                                We provide world-class industrial solutions for fire fighting, automation, safety, maintenance, and training. Our team delivers reliable systems and expert support tailored to your operational needs.
+                                We provide world class industrial solutions for fire fighting, automation, safety, maintenance, and training. Our team delivers reliable systems and expert support tailored to your operational needs.
                             </p>
                             <p className="text-base md:text-lg font-medium text-secondary-foreground">
-                                Echelon Industries is your trusted partner for end-to-end safety and automation—from advanced fire suppression systems, safety equipment, and seamless industrial automation to maintenance services and expert consultancy.
+                                Echelon Industries is your trusted partner for complete safety and automation. From advanced fire suppression systems, safety equipment, and seamless industrial automation to maintenance services and expert consultancy.
                             </p>
                         </div>
                     </div>

@@ -56,7 +56,7 @@ export default function OurProducts() {
                         </div>
                         <div className="flex flex-row justify-end items-center w-full gap-4 mt-6 md:mt-0">
                             <p className="text-secondary-foreground text-base md:text-lg max-w-xl">
-                                Discover Echelon Industries' top-tier firefighting products, chosen for their superior performance and reliability. Our range offers trusted solutions for industrial, commercial, and residential fire safety—ensuring the highest standards of protection and peace of mind.
+                                Discover Echelon Industries' top tier firefighting products, chosen for their superior performance and reliability. Our range offers trusted solutions for industrial, commercial, and residential fire safety. Ensuring the highest standards of protection and peace of mind.
                             </p>
                         </div>
                     </div>

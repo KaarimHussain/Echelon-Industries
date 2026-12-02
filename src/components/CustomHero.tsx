@@ -6,7 +6,7 @@ export default function CustomHero({
     backgroundImage = HeroImage,
     title = "ENGINEERING THE FUTURE WITH PURPOSE",
     highlightWord = "WITH",
-    description = "Echelon Industries offers a diverse range of high-quality engineering and safety solutions tailored to meet the needs of various sectors",
+    description = "Echelon Industries offers a diverse range of high quality engineering and safety solutions tailored to meet the needs of various sectors",
     buttonText = "Explore More",
     showButton = true,
     showLogo = true,

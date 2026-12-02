@@ -32,7 +32,7 @@ export default function ProductsHero() {
                                 <span className="underline underline-offset-4 decoration-primary font-montserrat decoration-[6px] sm:decoration-[8px] md:decoration-[10px]">PRODUCTS</span> <br />
                             </h1>
                             <p className="text-lg text-primary-foreground">
-                                Discover our complete range of advanced fire safety products engineered for reliability, innovation, and rugged performance. From cutting-edge detection to robust suppression systems, Echelon Industries equips every sector with solutions designed to protect your people, assets, and operations—driving industry safety standards to new heights.
+                                Discover our complete range of advanced fire safety products engineered for reliability, innovation, and rugged performance. From cutting edge detection to robust suppression systems, Echelon Industries equips every sector with solutions designed to protect your people, assets, and operations, driving industry safety standards to new heights.
                             </p>
                             <EchIndusButton text="Explore More" />
                         </div>

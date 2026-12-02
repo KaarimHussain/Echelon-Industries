@@ -152,14 +152,14 @@ export default function ContactUs() {
                                 </div>
                             </div>
 
-                            {/* Since 2013 - Large Text */}
+                            {/* Since 2020 - Large Text */}
                             <div className="mt-8 md:mt-12 w-full overflow-hidden">
                                 <p className="text-6xl md:text-7xl lg:text-8xl font-black text-transparent uppercase "
                                     style={{
                                         WebkitTextStroke: "2px var(--primary)"
                                     }}
                                 >
-                                    Since 2013
+                                    Since 2020
                                 </p>
                             </div>
                         </div>
@@ -169,7 +169,7 @@ export default function ContactUs() {
                             <div className="bg-white rounded-lg shadow-lg p-6 md:p-8 lg:p-10 flex flex-col gap-5 h-full">
                                 <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Get In Touch</h2>
                                 <p className="text-sm md:text-base text-gray-600 leading-relaxed">
-                                    Have a question, need a quote, or want to discuss how Echelon Industries can support your operations? Reach out—our experts are ready to respond promptly and provide the solutions you need. We look forward to partnering with you.
+                                    Have a question, need a quote, or want to discuss how Echelon Industries can support your operations? Reach out. Our experts are ready to respond promptly and provide the solutions you need. We look forward to partnering with you.
                                 </p>
 
                                 <form className="flex flex-col gap-5 mt-4">

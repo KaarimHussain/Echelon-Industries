@@ -6,7 +6,7 @@ export const productsData = [
         name: "Split Case Fire Pump",
         category: "Fire Pumps",
         image: "/FirePumps/Product1.png",
-        description: "A Split Case Fire Pump delivers high water flow for firefighting systems with maximum efficiency. Its split casing design allows easy maintenance and long-term reliability."
+        description: "A Split Case Fire Pump delivers high water flow for firefighting systems with maximum efficiency. Its split casing design allows easy maintenance and long term reliability."
     },
     {
         id: 2,
@@ -20,7 +20,7 @@ export const productsData = [
         name: "Vertical Turbine Fire Pump",
         category: "Fire Pumps",
         image: "/FirePumps/Product3.png",
-        description: "A Vertical Turbine Fire Pump is designed for deep-water sources like wells or tanks. It provides high-pressure, reliable water delivery for fire protection in large facilities."
+        description: "A Vertical Turbine Fire Pump is designed for deep water sources like wells or tanks. It provides high pressure, reliable water delivery for fire protection in large facilities."
     },
     {
         id: 4,
@@ -33,10 +33,10 @@ export const productsData = [
     // Automatic Sprinklers
     {
         id: 5,
-        name: "K-Factor 5.6 Pendent & Upright Sprinkler",
+        name: "K Factor 5.6 Pendent & Upright Sprinkler",
         category: "Automatic Sprinklers",
         image: "/AutomaticSprinklers/Product1.png",
-        description: "K-Factor 5.6 Pendent & Upright Sprinklers provide reliable fire protection by discharging water efficiently over a defined area. They’re ideal for commercial and industrial sprinkler systems."
+        description: "K Factor 5.6 Pendent & Upright Sprinklers provide reliable fire protection by discharging water efficiently over a defined area. They’re ideal for commercial and industrial sprinkler systems."
     },
     {
         id: 6,
@@ -94,7 +94,7 @@ export const productsData = [
         name: "Fire Hose Reel",
         category: "Fire Cabinets & Fire Hoses",
         image: "/FireCabinets&FireHoses/Product4.png",
-        description: "A Fire Hose Reel provides a continuous water supply for fighting small fires. It’s easy to operate and ideal for quick first-response use in buildings and workplaces."
+        description: "A Fire Hose Reel provides a continuous water supply for fighting small fires. It’s easy to operate and ideal for quick first response use in buildings and workplaces."
     },
     {
         id: 14,
@@ -131,28 +131,28 @@ export const productsData = [
         name: "Foam Extinguisher",
         category: "Fire Extinguishers",
         image: "/FireExtinguisher/Product1.png",
-        description: "Automatic Foam Extinguishers (AFFF – Aqueous Film Forming Foam) work by applying a film-forming foam to the fire, which creates a blanket over the fire."
+        description: "Automatic Foam Extinguishers (AFFF, Aqueous Film Forming Foam) work by applying a film forming foam to the fire, which creates a blanket over the fire."
     },
     {
         id: 19,
         name: "Dry Powder Extinguisher",
         category: "Fire Extinguishers",
         image: "/FireExtinguisher/Product2.png",
-        description: "A Dry Powder Extinguisher is effective on Class A, B, and C fires. It uses a powder-based agent to quickly smother flames and prevent re-ignition."
+        description: "A Dry Powder Extinguisher is effective on Class A, B, and C fires. It uses a powder based agent to quickly smother flames and prevent reignition."
     },
     {
         id: 20,
         name: "ABC Powder Extinguishers",
         category: "Fire Extinguishers",
         image: "/FireExtinguisher/Product3.png",
-        description: "ABC Powder Extinguishers are versatile and effective on Class A, B, and C fires. They use dry chemical powder to quickly smother flames and prevent re-ignition."
+        description: "ABC Powder Extinguishers are versatile and effective on Class A, B, and C fires. They use dry chemical powder to quickly smother flames and prevent reignition."
     },
     {
         id: 21,
         name: "AFFF Foam Extinguishers",
         category: "Fire Extinguishers",
         image: "/FireExtinguisher/Product4.png",
-        description: "Aqueous Film Forming Foam (AFFF) works by applying a film-forming foam to the fire, which causes a blanket over the fire, suffocating it."
+        description: "Aqueous Film Forming Foam (AFFF) works by applying a film forming foam to the fire, which causes a blanket over the fire, suffocating it."
     },
     {
         id: 22,
@@ -166,28 +166,28 @@ export const productsData = [
         name: "Wet Chemical Extinguishers",
         category: "Fire Extinguishers",
         image: "/FireExtinguisher/Product6.png",
-        description: "Wet Chemical Extinguishers are designed for Class F fires involving cooking oils and fats. They cool the flames and form a barrier to prevent re-ignition."
+        description: "Wet Chemical Extinguishers are designed for Class F fires involving cooking oils and fats. They cool the flames and form a barrier to prevent reignition."
     },
     {
         id: 24,
-        name: "Clean Agent Extinguisher (HFC-236fa)",
+        name: "Clean Agent Extinguisher (HFC 236fa)",
         category: "Fire Extinguishers",
         image: "/FireExtinguisher/Product7.png",
-        description: "An advanced clean agent extinguisher using HFC-236fa for protecting sensitive electronic equipment without leaving a residue."
+        description: "An advanced clean agent extinguisher using HFC 236fa for protecting sensitive electronic equipment without leaving a residue."
     },
     {
         id: 25,
-        name: "Clean Agent Extinguisher (FK-5-1-12)",
+        name: "Clean Agent Extinguisher (FK 5 1 12)",
         category: "Fire Extinguishers",
         image: "/FireExtinguisher/Product8.png",
-        description: "A sustainable clean agent extinguisher with FK-5-1-12, offering superior fire suppression for valuable assets and critical facilities."
+        description: "A sustainable clean agent extinguisher with FK 5 1 12, offering superior fire suppression for valuable assets and critical facilities."
     },
     {
         id: 26,
         name: "Clean Agent Extinguisher (Halotron)",
         category: "Fire Extinguishers",
         image: "/FireExtinguisher/Product9.png",
-        description: "A Halotron-based clean agent extinguisher that is an effective, environmentally acceptable replacement for Halon 1211, ideal for aviation and electronics."
+        description: "A Halotron based clean agent extinguisher that is an effective, environmentally acceptable replacement for Halon 1211, ideal for aviation and electronics."
     },
 
     // Valves
@@ -203,14 +203,14 @@ export const productsData = [
         name: "Butterfly Valve",
         category: "Valves",
         image: "/Valves/Product2.png",
-        description: "A Butterfly Valve is a quarter-turn valve used to regulate or isolate flow. Its compact design and quick operation make it suitable for various fire protection applications."
+        description: "A Butterfly Valve is a quarter turn valve used to regulate or isolate flow. Its compact design and quick operation make it suitable for various fire protection applications."
     },
     {
         id: 29,
         name: "Check Valves",
         category: "Valves",
         image: "/Valves/Product3.png",
-        description: "Check Valves, or non-return valves, allow fluid to flow in only one direction, preventing backflow and protecting fire protection system components."
+        description: "Check Valves, or non return valves, allow fluid to flow in only one direction, preventing backflow and protecting fire protection system components."
     },
     {
         id: 30,
@@ -272,10 +272,10 @@ export const productsData = [
     },
     {
         id: 38,
-        name: "Stand-Alone Battery Operated Detectors",
+        name: "Stand Alone Battery Operated Detectors",
         category: "Fire Detection & Alarm System",
         image: "/FireDetection&AlarmSystem/Product3.png",
-        description: "Stand-Alone Battery Operated Detectors work independently to detect smoke or heat. They provide early fire warnings without needing external power or wiring."
+        description: "Stand Alone Battery Operated Detectors work independently to detect smoke or heat. They provide early fire warnings without needing external power or wiring."
     },
     {
         id: 39,
@@ -298,7 +298,7 @@ export const productsData = [
         name: "Non Temperature Rise Fire Rated Door",
         category: "Fire Doors",
         image: "/FireDoors/Product1.png",
-        description: "A Non-Temperature Rise Fire Rated Door prevents the spread of flames while minimizing heat transfer. It maintains safe temperatures on the unexposed side during a fire, ensuring safer egress."
+        description: "A Non Temperature Rise Fire Rated Door prevents the spread of flames while minimizing heat transfer. It maintains safe temperatures on the unexposed side during a fire, ensuring safer egress."
     },
     {
         id: 42,
@@ -312,7 +312,7 @@ export const productsData = [
         name: "Temperature Rise Fire Rated Door",
         category: "Fire Doors",
         image: "/FireDoors/Product3.png",
-        description: "A Temperature Rise Fire Rated Door prevents flame spread while limiting heat transfer. It protects escape routes by keeping the non-fire side cooler during a fire."
+        description: "A Temperature Rise Fire Rated Door prevents flame spread while limiting heat transfer. It protects escape routes by keeping the non fire side cooler during a fire."
     },
 
     // Extinguishing System
@@ -321,7 +321,7 @@ export const productsData = [
         name: "HFC227ea Clean Agent System",
         category: "Extinguishing System",
         image: "/ExtinguishingSystem/Product1.png",
-        description: "The HFC227ea Clean Agent System is a fast-acting fire suppression solution that is safe for people, electronically nonconductive, and leaves no residue, protecting critical assets."
+        description: "The HFC227ea Clean Agent System is a fast acting fire suppression solution that is safe for people, electronically nonconductive, and leaves no residue, protecting critical assets."
     },
     {
         id: 45,
@@ -335,7 +335,7 @@ export const productsData = [
         name: "CO2 Fire Suppression System",
         category: "Extinguishing System",
         image: "/ExtinguishingSystem/Product3.png",
-        description: "A CO2 Fire Suppression System is a reliable and effective solution for non-occupied hazards, rapidly suppressing fires by displacing oxygen."
+        description: "A CO2 Fire Suppression System is a reliable and effective solution for non occupied hazards, rapidly suppressing fires by displacing oxygen."
     },
 
     // Foam System Equipment
@@ -344,21 +344,21 @@ export const productsData = [
         name: "Foam Bladder Tank",
         category: "Foam System Equipment",
         image: "/FoamSystemEquipment/Product1.png",
-        description: "A Foam Bladder Tank is a key component of a foam system, storing foam concentrate and proportioning it into the water stream to create a fire-fighting foam solution."
+        description: "A Foam Bladder Tank is a key component of a foam system, storing foam concentrate and proportioning it into the water stream to create a fire fighting foam solution."
     },
     {
         id: 48,
         name: "Foam Monitor",
         category: "Foam System Equipment",
         image: "/FoamSystemEquipment/Product2.png",
-        description: "A Foam Monitor is a high-capacity device used to project large volumes of foam over long distances, ideal for protecting flammable liquid storage tanks and industrial areas."
+        description: "A Foam Monitor is a high capacity device used to project large volumes of foam over long distances, ideal for protecting flammable liquid storage tanks and industrial areas."
     },
     {
         id: 49,
         name: "Deluge Valves",
         category: "Foam System Equipment",
         image: "/FoamSystemEquipment/Product3.png",
-        description: "Deluge Valves are used in foam-water systems to quickly deliver large quantities of water or foam solution to a protected area upon detection of a fire."
+        description: "Deluge Valves are used in foam water systems to quickly deliver large quantities of water or foam solution to a protected area upon detection of a fire."
     },
     {
         id: 50,
@@ -395,7 +395,7 @@ export const productsData = [
         name: "Escalators",
         category: "Lifts and Elevators",
         image: "/Lifts&Elevators/Product3.png",
-        description: "Escalators are moving stairways designed for efficient vertical transportation. They provide safe, continuous movement of people in high-traffic areas like malls, airports, and stations."
+        description: "Escalators are moving stairways designed for efficient vertical transportation. They provide safe, continuous movement of people in high traffic areas like malls, airports, and stations."
     },
     {
         id: 55,
@@ -429,10 +429,10 @@ export const productsData = [
     // Personal Protective Equipment
     {
         id: 59,
-        name: "3M SecureFit™ H-701SFR-UV",
+        name: "3M SecureFit™ H701SFR UV",
         category: "Personal Protective Equipment",
         image: "/PersonalProtectiveEquipment/Product1.jpg",
-        description: "The 3M SecureFit™ H-701SFR-UV is a safety helmet designed for superior comfort and protection. It features UV resistance and a secure fit system."
+        description: "The 3M SecureFit™ H701SFR UV is a safety helmet designed for superior comfort and protection. It features UV resistance and a secure fit system."
     },
     {
         id: 60,
@@ -453,7 +453,7 @@ export const productsData = [
         name: "Jumping Cushion Lorsbach",
         category: "Personal Protective Equipment",
         image: "/PersonalProtectiveEquipment/Product4.jpg",
-        description: "The Jumping Cushion Lorsbach is a life-saving rescue device used for high-rise evacuations. It safely cushions the fall of individuals jumping from heights during emergencies."
+        description: "The Jumping Cushion Lorsbach is a life saving rescue device used for high rise evacuations. It safely cushions the fall of individuals jumping from heights during emergencies."
     },
     {
         id: 63,
@@ -467,7 +467,7 @@ export const productsData = [
         name: "Conquerer Gloves",
         category: "Personal Protective Equipment",
         image: "/PersonalProtectiveEquipment/Product6.jpg",
-        description: "Conqueror Gloves provide high-performance hand protection for firefighters and rescue teams. They offer excellent heat resistance, grip, and flexibility for safe and efficient operation."
+        description: "Conqueror Gloves provide high performance hand protection for firefighters and rescue teams. They offer excellent heat resistance, grip, and flexibility for safe and efficient operation."
     },
     {
         id: 65,
@@ -488,7 +488,7 @@ export const productsData = [
         name: "Lock Out Hasps",
         category: "Personal Protective Equipment",
         image: "/PersonalProtectiveEquipment/Product9.jpg",
-        description: "Lockout Hasps allow multiple padlocks to secure a single energy source during maintenance. They ensure equipment remains de-energized until all workers remove their locks safely."
+        description: "Lockout Hasps allow multiple padlocks to secure a single energy source during maintenance. They ensure equipment remains de energized until all workers remove their locks safely."
     },
     {
         id: 68,
@@ -511,7 +511,7 @@ export const productsData = [
         name: "MS Pipes",
         category: "MS Pipes",
         image: "/MsPipes/Product1.png",
-        description: "MS Pipes (Mild Steel Pipes) are strong, durable pipes made from low-carbon steel. They are widely used for plumbing, structural, and industrial applications due to their versatility."
+        description: "MS Pipes (Mild Steel Pipes) are strong, durable pipes made from low carbon steel. They are widely used for plumbing, structural, and industrial applications due to their versatility."
     },
     {
         id: 71,
@@ -532,21 +532,21 @@ export const productsData = [
         name: "UPVC Pipes",
         category: "MS Pipes",
         image: "/MsPipes/Product4.png",
-        description: "uPVC Pipes (Unplasticized Polyvinyl Chloride Pipes) are rigid, durable, and corrosion-resistant pipes. They are widely used for plumbing, drainage, and irrigation systems."
+        description: "uPVC Pipes (Unplasticized Polyvinyl Chloride Pipes) are rigid, durable, and corrosion resistant pipes. They are widely used for plumbing, drainage, and irrigation systems."
     },
     {
         id: 74,
         name: "UPVC Fittings",
         category: "MS Pipes",
         image: "/MsPipes/Product5.png",
-        description: "uPVC Fittings are accessories used to connect, join, or change the direction of uPVC pipes. They are corrosion-resistant, durable, and ideal for plumbing and irrigation systems."
+        description: "uPVC Fittings are accessories used to connect, join, or change the direction of uPVC pipes. They are corrosion resistant, durable, and ideal for plumbing and irrigation systems."
     },
     {
         id: 75,
         name: "PPRC Pipes",
         category: "MS Pipes",
         image: "/MsPipes/Product6.png",
-        description: "PPRC Pipes (Polypropylene Random Copolymer Pipes) are durable, heat-resistant, and corrosion-free pipes. They are widely used for hot and cold water plumbing systems."
+        description: "PPRC Pipes (Polypropylene Random Copolymer Pipes) are durable, heat resistant, and corrosion free pipes. They are widely used for hot and cold water plumbing systems."
     },
 ];
 

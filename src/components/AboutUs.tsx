@@ -34,11 +34,11 @@ export default function AboutUs() {
                                 </div>
                                 <div className="flex items-start gap-3">
                                     <div className="w-1.5 h-1.5 rounded-full bg-primary-foreground mt-2 shrink-0"></div>
-                                    <p><span className="font-bold text-lg">Expert Delivery:</span> Cutting-edge fire protection and world-class safety equipment.</p>
+                                    <p><span className="font-bold text-lg">Expert Delivery:</span> Cutting edge fire protection and world class safety equipment.</p>
                                 </div>
                                 <div className="flex items-start gap-3">
                                     <div className="w-1.5 h-1.5 rounded-full bg-primary-foreground mt-2 shrink-0"></div>
-                                    <p><span className="font-bold text-lg">Consultative Approach:</span> Hands-on partnership from concept to commissioning.</p>
+                                    <p><span className="font-bold text-lg">Consultative Approach:</span> Hands on partnership from concept to commissioning.</p>
                                 </div>
                                 <div className="flex items-start gap-3">
                                     <div className="w-1.5 h-1.5 rounded-full bg-primary-foreground mt-2 shrink-0"></div>
@@ -70,7 +70,7 @@ export default function AboutUs() {
                             Echelon Industries
                         </h2>
                         <p className="text-primary-foreground text-sm">
-                            Echelon Industries is a leading provider of industrial solutions focusing on safety, automation, and reliability. We deliver cutting-edge fire protection, automation, and safety equipment to help businesses operate securely and efficiently.
+                            Echelon Industries is a leading provider of industrial solutions focusing on safety, automation, and reliability. We deliver cutting edge fire protection, automation, and safety equipment to help businesses operate securely and efficiently.
                         </p>
                     </motion.div>
                 </div>

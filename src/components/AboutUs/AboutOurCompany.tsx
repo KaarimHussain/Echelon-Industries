@@ -39,13 +39,13 @@ export default function AboutOurCompany() {
                         {/* Right Side - Content */}
                         <div className="text-gray-300 space-y-5 px-2 md:ps-5">
                             <p className="leading-relaxed">
-                                Echelon Industries is a leading engineering and technology solutions company specializing in elevators, escalators, fire-fighting equipment, and building services. Since our inception, we have built a strong reputation for delivering reliable, innovative, and high-quality systems across Pakistan.
+                                Echelon Industries is a leading engineering and technology solutions company specializing in elevators, escalators, fire fighting equipment, and building services. Since our inception, we have built a strong reputation for delivering reliable, innovative, and high quality systems across Pakistan.
                             </p>
                             <p className="leading-relaxed">
                                 With a diverse portfolio of completed and ongoing projects including hospitals, hotels, residential towers, industrial complexes, and government buildings Echelon Industries stands at the forefront of vertical transportation and safety solutions. Our products and services meet the highest international standards, ensuring performance, durability, and safety for every client.
                             </p>
                             <p className="leading-relaxed">
-                                At Echelon Industries, our mission is simple: to elevate standards through engineering excellence. Supported by a skilled technical team and partnerships with leading international manufacturers, we provide end-to-end project management from design and supply to installation, modernization, and maintenance.
+                                At Echelon Industries, our mission is simple: to elevate standards through engineering excellence. Supported by a skilled technical team and partnerships with leading international manufacturers, we provide complete project management from design and supply to installation, modernization, and maintenance.
                             </p>
                             <p className="leading-relaxed">
                                 Our client-focused approach, dedication to quality, and after-sales support have earned the trust of prestigious organizations such as Aga Khan University Hospital, Shaukat Khanum Hospital, Bahria Town, and many others.

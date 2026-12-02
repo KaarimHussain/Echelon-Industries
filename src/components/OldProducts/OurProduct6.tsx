@@ -32,7 +32,7 @@ export default function OurProducts6() {
                                 Discover our top-quality pre-insulated duct products, engineered for superior thermal efficiency and durability in HVAC applications. Our solutions are designed to provide reliable insulation while streamlining installation and maintenance.
                             </p>
                             <p className="text-base md:text-lg font-medium text-secondary-foreground">
-                                Echelon Industries is dedicated to supplying premium insolation products that meet the highest industry standards. Trust us to enhance your ductwork systems with cutting-edge materials that ensure energy savings and long-lasting performance.
+                                Echelon Industries is dedicated to supplying premium insolation products that meet the highest industry standards. Trust us to enhance your ductwork systems with cutting edge materials that ensure energy savings and long lasting performance.
                             </p>
                         </div>
                     </div>

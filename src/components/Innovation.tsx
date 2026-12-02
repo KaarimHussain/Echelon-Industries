@@ -13,12 +13,12 @@ const InnovationCards = [
     },
     {
         title: "Industrial Automation Excellence",
-        description: "Transform your facility with intelligent automation designed for precision, safety, and efficiency. Our innovative automation platforms streamline production, improve process reliability, and empower your team to achieve greater throughput—all while minimizing risks and downtime.",
+        description: "Transform your facility with intelligent automation designed for precision, safety, and efficiency. Our innovative automation platforms streamline production, improve process reliability, and empower your team to achieve greater throughput. All while minimizing risks and downtime.",
         image: InnovationCard2,
     },
     {
         title: "Advanced HVACR Engineering",
-        description: "Innovative climate control and refrigeration solutions engineered for industrial precision. Our high-efficiency HVACR systems optimize thermal performance, enhance air quality, and reduce energy consumption—ensuring your facility maintains the perfect environment for peak operational efficiency.",
+        description: "Innovative climate control and refrigeration solutions engineered for industrial precision. Our high efficiency HVACR systems optimize thermal performance, enhance air quality, and reduce energy consumption, ensuring your facility maintains the perfect environment for peak operational efficiency.",
         image: InnovationCard3,
     },
 ];
