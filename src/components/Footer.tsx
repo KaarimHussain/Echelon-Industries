@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import LogoImage from "@/assets/imgs/logo.png"; // Adjust path as needed
+import LogoImage from "@/assets/imgs/Logo.png"; // Adjust path as needed
 import { Email } from "./Content";
 import { toast } from "sonner"
 import { useState } from "react";
