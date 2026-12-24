@@ -1,4 +1,3 @@
-import Marquee from "react-fast-marquee";
 import Brand1 from "@/assets/imgs/Brands/Brand1.png";
 import Brand2 from "@/assets/imgs/Brands/Brand2.png";
 import Brand3 from "@/assets/imgs/Brands/Brand3.webp";
@@ -19,6 +18,7 @@ import Brand17 from "@/assets/imgs/Brands/Brand17.webp";
 import Brand18 from "@/assets/imgs/Brands/Brand18.png";
 import Brand19 from "@/assets/imgs/Brands/Brand19.png";
 import Brand20 from "@/assets/imgs/Brands/Brand20.png";
+import { Section } from "./Page";
 
 const brands = [
     { name: "Hidoks Asansör", logo: Brand1 },
@@ -45,28 +45,15 @@ const brands = [
 
 export default function OurBrands() {
     return (
-        <>
-            <div className="min-h-[50vh] w-full">
-                <div className="container mx-auto py-10 md:py-20 page-gutter">
-                    <div className="flex flex-col items-center col-span-12">
-                        <h2 className="text-3xl md:text-5xl font-bold text-center">
-                            Brands we supply
-                        </h2>
-                        <Marquee className="mt-10">
-                            {brands.map(({ name, logo }) => (
-                                <div key={name} className="mx-8 flex items-center">
-                                    <img
-                                        src={logo}
-                                        alt={`${name} logo`}
-                                        decoding="async"
-                                        className="object-contain h-16 md:h-24 w-auto rounded-lg shadow"
-                                    />
-                                </div>
-                            ))}
-                        </Marquee>
-                    </div>
-                </div>
-            </div>
-        </>
-    )
+        <Section title="Brands We Supply" intro="We buy from established manufacturers of fire, lift, pipe and insulation products.">
+            <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
+                {brands.map(({ name, logo }) => (
+                    <li key={name} className="flex flex-col items-center justify-end gap-3 border border-border bg-white p-4 text-center leading-snug">
+                        <img src={logo} alt="" loading="lazy" decoding="async" className="my-auto h-20 w-auto max-w-full object-contain" />
+                        {name}
+                    </li>
+                ))}
+            </ul>
+        </Section>
+    );
 }

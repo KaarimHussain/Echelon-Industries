@@ -5,10 +5,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Fonts -->
+  <!-- Pages use fonts already on the visitor's device. This one is only for the word INDUSTRIES in the logo. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&text=INDUSTRE&display=swap" />
+
+  <!-- Applies the visitor's saved text size before the page is drawn. See src/components/TextSize.tsx. -->
+  <script>try{var t=localStorage.getItem("text-size");if(t==="large"||t==="largest")document.documentElement.dataset.text=t}catch(e){}</script>
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/fav-icon.svg" />
@@ -24,8 +27,6 @@
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WW9N8M36');</script>
   <!-- End Google Tag Manager -->
 
-  <!-- Content that fades in on scroll stays visible when JavaScript is off. -->
-  <noscript><style>[style*="opacity:0"],.opacity-0{opacity:1!important;translate:none!important;transform:none!important}[style*="translateY(115%)"],.translate-x-full,.-translate-x-full{transform:none!important;translate:none!important}</style></noscript>
 </head>
 
 <body>

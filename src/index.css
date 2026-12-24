@@ -2,14 +2,6 @@
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
-* {
-  font-family: "Urbanist", sans-serif;
-}
-
-.font-montserrat {
-  font-family: "Montserrat", sans-serif;
-}
-
 *::selection {
   color: var(--primary-foreground);
   background-color: var(--primary);
@@ -17,21 +9,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Side padding shared by the navbar, every section and the footer, so their edges line up. */
-@utility page-gutter {
+/* Page width shared by the header, every section and the footer, so their edges line up. */
+@utility wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
   padding-inline: 1.25rem;
-
-  @variant md {
-    padding-inline: 2.5rem;
-  }
-
-  @variant xl {
-    padding-inline: 5rem;
-  }
-
-  @variant 2xl {
-    padding-inline: 9rem;
-  }
 }
 
 :root {
@@ -43,17 +26,17 @@
   --popover-foreground: oklch(0 0 0);
   --primary: oklch(0.6927 0.1794 143.0485);
   --primary-foreground: oklch(1.0000 0 0);
-  --primary-deep: oklch(0.5000 0.1400 143.0485);
-  --surface: oklch(0.9720 0.0040 235.0761);
+  --primary-deep: oklch(0.4200 0.1200 143.0485);
+  --surface: oklch(0.9640 0.0060 235.0761);
   --secondary: oklch(0.2196 0.0186 235.0761);
   --secondary-foreground: oklch(1.0000 0 0);
   --muted: oklch(0.9700 0 0);
-  --muted-foreground: oklch(0.4400 0 0);
+  --muted-foreground: oklch(0.3200 0.0100 235.0761);
   --accent: oklch(1.0000 0 0);
   --accent-foreground: oklch(0 0 0);
-  --destructive: oklch(0.6300 0.1900 23.0300);
+  --destructive: oklch(0.4800 0.1900 27.0000);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.9200 0 0);
+  --border: oklch(0.7600 0.0120 235.0761);
   --input: oklch(0.9400 0 0);
   --ring: oklch(0 0 0);
   --chart-1: oklch(0.8100 0.1700 75.3500);
@@ -69,8 +52,8 @@
   --sidebar-accent-foreground: oklch(0 0 0);
   --sidebar-border: oklch(0.9400 0 0);
   --sidebar-ring: oklch(0 0 0);
-  --font-sans: Urbanist, ui-sans-serif, sans-serif, system-ui;
-  --font-serif: Georgia, serif;
+  --font-sans: Tahoma, Verdana, Geneva, "DejaVu Sans", sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
   --font-mono: Geist Mono, monospace;
   --radius: 0rem;
   --shadow-x: 0px;
@@ -124,8 +107,8 @@
   --sidebar-accent-foreground: oklch(1 0 0);
   --sidebar-border: oklch(0.3200 0 0);
   --sidebar-ring: oklch(0.7200 0 0);
-  --font-sans: Urbanist, ui-sans-serif, sans-serif, system-ui;
-  --font-serif: Georgia, serif;
+  --font-sans: Tahoma, Verdana, Geneva, "DejaVu Sans", sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
   --font-mono: Geist Mono, monospace;
   --radius: 0rem;
   --shadow-x: 0px;
@@ -211,68 +194,69 @@
 }
 
 /*
- * Scroll-linked motion. The browser runs these without JavaScript, so they never hold up scrolling.
- * Browsers without scroll timelines show the images still.
+ * V3 is made for older visitors: large text, strong contrast, clear focus and nothing that moves.
+ * Every size is in rem, so the text size buttons in the header scale the whole page.
  */
-@keyframes parallax-image {
-  from { translate: 0 -6%; }
-  to { translate: 0 6%; }
+html {
+  font-size: 112.5%;
 }
 
-@keyframes hero-drift {
-  to { translate: 0 18%; }
+html[data-text="large"] {
+  font-size: 131.25%;
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .parallax-image {
-      scale: 1.14;
-      animation: parallax-image linear both;
-      animation-timeline: view();
-    }
+html[data-text="largest"] {
+  font-size: 150%;
+}
 
-    .hero-media {
-      animation: hero-drift linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.65;
+    /* "anywhere" also lets columns shrink, so the largest text still fits on a small phone. */
+    overflow-wrap: anywhere;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--secondary);
+  }
+
+  a, button, input, select, textarea, summary {
+    &:focus-visible {
+      outline: 4px solid var(--primary-deep);
+      outline-offset: 3px;
     }
+  }
+
+  footer :is(a, button):focus-visible,
+  .on-navy :is(a, button):focus-visible {
+    outline-color: white;
   }
 }
 
-/* Ring that spreads from the city badges on the coverage map */
-.map-pulse {
-  animation: map-pulse 2.8s ease-out infinite;
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
 }
 
-@keyframes map-pulse {
-  from { opacity: 0.8; scale: 1; }
-  70%, to { opacity: 0; scale: 2.4; }
+/* A plain underlined link. */
+@utility text-link {
+  color: var(--primary-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+
+  &:hover {
+    color: var(--secondary);
+    background-color: oklch(0.9400 0.0600 143);
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .map-pulse { animation: none; }
-}
-
-/*
- * Industry photos slide in from the right. The frame and the photo move in opposite directions,
- * which reads as a wipe but needs no repainting.
- */
-.photo-slide {
-  animation: photo-slide 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.photo-slide-inner {
-  animation: photo-slide-inner 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes photo-slide {
-  from { translate: 100% 0; }
-}
-
-@keyframes photo-slide-inner {
-  from { translate: -100% 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .photo-slide, .photo-slide-inner { animation: none; }
+@media print {
+  .no-print { display: none !important; }
 }

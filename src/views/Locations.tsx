@@ -1,13 +1,12 @@
 import HeroImage from "@/assets/imgs/OurProjects/hero.webp";
 import ContactUs from "@/components/ContactUs";
 import Coverage from "@/components/Coverage";
-import CustomHero from "@/components/CustomHero";
-import Divider from "@/components/Divider";
+import { PageHeader } from "@/components/Page";
 import Seo from "@/components/Seo";
 import { locations } from "@/data/Locations";
 import { itemList } from "@/lib/seo";
 
-const breadcrumbs = [{ name: "Home", path: "/" }, { name: "Locations", path: "/locations" }];
+const breadcrumbs = [{ name: "Home", path: "/" }, { name: "Cities", path: "/locations" }];
 
 export default function LocationsPage() {
     return (
@@ -20,14 +19,12 @@ export default function LocationsPage() {
                 breadcrumbs={breadcrumbs}
                 schema={[itemList("Cities served", locations.map(({ city, slug }) => ({ name: city, url: `/locations/${slug}` })))]}
             />
-            <CustomHero
-                title="Where we work"
-                highlightWord="work"
-                description="Based in Karachi, with completed projects in five cities and work across Pakistan."
-                backgroundImage={HeroImage}
-                breadcrumbs={breadcrumbs}
+            <PageHeader
+                title="Cities We Work In"
+                text="Based in Karachi, with completed projects in five cities and work across Pakistan."
+                image={HeroImage}
+                trail={breadcrumbs}
             />
-            <Divider bottombox />
             <Coverage />
             <ContactUs />
         </>

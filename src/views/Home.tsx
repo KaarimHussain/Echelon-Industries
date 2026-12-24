@@ -1,16 +1,16 @@
-import Seo from "@/components/Seo";
-import Coverage from "@/components/Coverage";
+import HeroImage from "@/assets/imgs/hero-background.webp";
 import AboutUs from "@/components/AboutUs";
-import CtaBanner from "@/components/CtaBanner";
+import EchIndusButton, { CallButton } from "@/components/Button";
 import ContactUs from "@/components/ContactUs";
-import Divider from "@/components/Divider";
-import Hero from "@/components/Hero";
+import Coverage from "@/components/Coverage";
+import CtaBanner from "@/components/CtaBanner";
 import Industries from "@/components/Industries";
-import Innovation from "@/components/Innovation";
+import { PageHeader } from "@/components/Page";
 import Partners from "@/components/Partners";
 import ProjectTypes from "@/components/ProjectTypes";
-import Projects from "@/components/Projects";
+import Seo from "@/components/Seo";
 import Services from "@/components/Services";
+import Systems from "@/components/Systems";
 import VideoPreview from "@/components/VideoPreview";
 
 export default function Home() {
@@ -21,21 +21,24 @@ export default function Home() {
                 description="Fire fighting systems, lifts, HVACR and pipework for buildings and factories in Karachi, Lahore, Islamabad and across Pakistan. Request a quote."
                 path="/"
             />
-
-            <Hero />
-            <Divider upperbox bottombox />
+            <PageHeader
+                title="Fire Fighting Systems and Lifts in Pakistan"
+                text="We supply and install fire fighting systems, lifts, HVACR and pipework for buildings and factories across Pakistan."
+                image={HeroImage}
+                imageAlt="Looking up through a tall lift shaft"
+            >
+                <CallButton />
+                <EchIndusButton variant="plain" />
+            </PageHeader>
             <Services />
+            <AboutUs />
+            <Systems />
+            <ProjectTypes />
+            <Industries />
             <Partners />
             <VideoPreview />
-            <Divider bottombox variant />
-            <Projects />
-            <ProjectTypes />
-            <CtaBanner />
-            <Industries />
-            <Divider onStart bottombox variant />
-            <AboutUs />
-            <Innovation />
             <Coverage />
+            <CtaBanner />
             <ContactUs />
         </>
     );
