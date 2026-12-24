@@ -1,4 +1,4 @@
-import HeroImage from "@/assets/imgs/hero-background2.png";
+import HeroImage from "@/assets/imgs/hero-background2.webp";
 import EchIndusButton from "@/components/Button";
 import HeroLogo from "@/assets/imgs/Hero-Logo.png";
 

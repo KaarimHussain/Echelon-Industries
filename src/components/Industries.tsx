@@ -1,180 +1,125 @@
-import { useState } from 'react';
-import { Building2, Factory, Hospital, ShoppingBag } from "lucide-react";
-import { Link } from 'react-router-dom';
-import FactoriesImg from "@/assets/imgs/Industries/Factories.jpg";
-import CommercialBuildingImg from "@/assets/imgs/Industries/Commercial-Building.jpg";
-import HospitalImg from "@/assets/imgs/Industries/Hospital.jpg";
-import ShoppingMallsImg from "@/assets/imgs/Industries/Shopping-Malls.jpg";
-
-// Filter data array - easily replaceable
-const industriesFilterData = [
-    {
-        id: 1,
-        title: "Factories",
-        icon: Factory
-    },
-    {
-        id: 2,
-        title: "Commercial Buildings",
-        icon: Building2
-    },
-    {
-        id: 3,
-        title: "Hospitals",
-        icon: Hospital
-    },
-    {
-        id: 4,
-        title: "Shopping Malls",
-        icon: ShoppingBag
-    }
-];
-
-// Content data array - easily replaceable
-const industriesContentData = [
-    {
-        id: 1,
-        categoryId: 1,
-        title: "Industrial Solutions",
-        image: FactoriesImg,
-        description: [
-            "Enhance your manufacturing operations with our advanced industrial automation and safety solutions, tailored to optimize efficiency and ensure maximum uptime.",
-            "From high-performance fire suppression systems to precision-engineered pump and motor installations, we deliver the technical excellence your facility requires.",
-            "Our commitment to safety and reliability means your industrial workspace is equipped with state-of-the-art protection, meeting the highest international standards."
-        ]
-    },
-    {
-        id: 2,
-        categoryId: 2,
-        title: "Commercial Excellence",
-        image: CommercialBuildingImg,
-        description: [
-            "Modern commercial building solutions with state-of-the-art technology and innovative design approaches for business success.",
-            "Expert planning and execution for commercial spaces that drive productivity and create impressive environments.",
-            "Comprehensive commercial building services tailored to your business needs with focus on efficiency and aesthetics."
-        ]
-    },
-    {
-        id: 3,
-        categoryId: 3,
-        title: "Healthcare Facilities",
-        image: HospitalImg,
-        description: [
-            "Specialized hospital construction with focus on patient care, hygiene standards, and medical equipment integration.",
-            "Advanced healthcare facility design incorporating modern medical technology and patient comfort considerations.",
-            "Complete hospital development solutions ensuring compliance with healthcare regulations and safety standards."
-        ]
-    },
-    {
-        id: 4,
-        categoryId: 4,
-        title: "Retail Spaces",
-        image: ShoppingMallsImg,
-        description: [
-            "Dynamic shopping mall development with focus on customer experience, retail flow, and modern amenities.",
-            "Innovative retail space design creating engaging environments that attract visitors and boost business.",
-            "Complete shopping center solutions from concept to completion with emphasis on functionality and appeal."
-        ]
-    }
-];
+import { useRef, useState } from "react";
+import { useInView } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Reveal } from "@/components/Motion";
+import { industries, industryPhoto } from "@/data/Industries";
+import { categoryPath } from "@/data/ProductCategories";
+import { useDragScroll } from "@/hooks/use-drag-scroll";
+import { cn } from "@/lib/utils";
 
 export default function Industries() {
-    const [activeFilter, setActiveFilter] = useState(1); // Default to Hospitals as shown in image
+    const strip = useDragScroll<HTMLDivElement>();
+    const [active, setActive] = useState(0);
+    const current = industries[active];
 
-    const activeContent = industriesContentData.find(content => content.categoryId === activeFilter) || industriesContentData[0];
+    const section = useRef<HTMLElement>(null);
+    const photos = useRef<(HTMLImageElement | null)[]>([]);
+    const latest = useRef(0);
+    // The photos start loading shortly before the section scrolls into view.
+    const near = useInView(section, { once: true, margin: "800px 0px" });
+    const [photo, setPhoto] = useState<{ shown: number; previous: number | null }>({ shown: 0, previous: null });
+
+    const choose = (index: number) => {
+        setActive(index);
+        latest.current = index;
+        // The old photo stays until the new one is ready, so nothing blank or half loaded slides in.
+        const show = () => {
+            if (latest.current !== index) return;
+            setPhoto((now) => (now.shown === index ? now : { shown: index, previous: now.shown }));
+        };
+        const image = photos.current[index];
+        if (image) image.decode().then(show, show);
+        else show();
+    };
 
     return (
-        <div className="min-h-screen w-full bg-white">
-            <div className="container mx-auto py-10 md:py-16 md:px-10 lg:px-25 xl:px-35">
-                {/* Header Section */}
-                <div className="flex flex-col items-center gap-2 mb-8">
-                    <p className="text-lg md:text-xl font-medium text-green-600">
-                        Industries
-                    </p>
-                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center text-gray-900">
-                        We are ready to Start Your Dream
-                    </h2>
-                </div>
+        <section ref={section} className="w-full bg-white py-20 md:py-28">
+            <div className="container mx-auto page-gutter">
+                <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                    <div>
+                        <p className="mb-3 text-lg font-semibold text-primary-deep">Industries</p>
+                        <h2 className="max-w-3xl text-balance text-4xl font-bold leading-[1.05] tracking-tight text-secondary md:text-6xl">
+                            Industries we serve across Pakistan
+                        </h2>
+                    </div>
+                    <Link to="/industries" className="shrink-0 self-start md:self-auto group inline-flex items-center gap-2 border-b-2 border-primary pb-1 text-base font-semibold text-primary-deep transition-colors hover:text-secondary md:text-lg">
+                        See All Industries <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-1.5" />
+                    </Link>
+                </Reveal>
 
-                {/* Filter Tabs */}
-                <div className="grid grid-cols-2 md:grid-cols-4 mb-10 md:mb-12">
-                    {industriesFilterData.map((filter) => {
-                        const IconComponent = filter.icon;
-                        const isActive = activeFilter === filter.id;
-
-                        return (
+                <Reveal delay={0.1} className="mt-14 grid gap-8 lg:grid-cols-12 lg:gap-12">
+                    {/* A swipeable strip on phones, so the photo stays in view while choosing */}
+                    <div ref={strip} className="relative -mx-5 flex min-w-0 gap-2 overflow-x-auto px-5 [scrollbar-width:none] md:-mx-10 md:px-10 lg:col-span-4 lg:mx-0 lg:grid lg:content-start lg:gap-0 lg:self-start lg:overflow-visible lg:px-0">
+                        {/* Desktop highlight. The rows are equally tall, so it moves by whole rows. */}
+                        <span
+                            aria-hidden="true"
+                            style={{ height: `${100 / industries.length}%`, translate: `0 ${active * 100}%` }}
+                            className="absolute inset-x-0 top-0 hidden bg-secondary transition-[translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:block"
+                        />
+                        {industries.map(({ slug, title, icon: Icon }, index) => (
                             <button
-                                key={filter.id}
-                                onClick={() => setActiveFilter(filter.id)}
-                                className={`flex flex-col md:flex-row items-center justify-center gap-2 md:gap-3 py-4 md:py-5 px-3 md:px-4 rounded-lg transition-all duration-300 ${isActive
-                                    ? 'border-b-4 border-green-500'
-                                    : 'border-b-4 border-zinc-300 hover:bg-gray-200'
-                                    }`}
+                                key={slug}
+                                type="button"
+                                aria-pressed={index === active}
+                                onClick={() => choose(index)}
+                                className={cn(
+                                    "relative flex shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap border border-border px-4 py-3 text-left text-lg lg:border-x-0 lg:border-t-0 lg:py-4 font-bold outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-primary",
+                                    index === active ? "bg-secondary text-white lg:bg-transparent" : "text-secondary hover:text-primary-deep",
+                                )}
                             >
-                                <IconComponent
-                                    className={`w-6 h-6 md:w-7 md:h-7 ${isActive ? 'text-gray-900' : 'text-gray-600'
-                                        }`}
-                                />
-                                <span className={`text-sm md:text-base font-semibold text-center ${isActive ? 'text-gray-900' : 'text-gray-700'
-                                    }`}>
-                                    {filter.title}
-                                </span>
+                                <Icon className={cn("relative size-5 shrink-0", index === active && "text-primary")} />
+                                <span className="relative">{title}</span>
                             </button>
-                        );
-                    })}
-                </div>
-
-                {/* Content Section */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10 items-start mt-20">
-                    {/* Image Section */}
-                    <div className="w-full">
-                        <div className="relative overflow-hidden rounded-lg shadow-lg aspect-[4/3]">
-                            <img
-                                src={activeContent.image}
-                                alt={activeContent.title}
-                                className="w-full h-full object-cover"
-                            />
-                        </div>
+                        ))}
                     </div>
 
-                    {/* Text Content Section */}
-                    <div className="flex flex-col justify-center h-full gap-6 p-5 md:p-7">
-                        <div className="flex items-center gap-2">
-                            <div className="w-1 h-8 bg-green-500 rounded"></div>
-                            <h3 className="text-2xl md:text-3xl font-bold text-gray-900">
-                                {activeContent.title}
-                            </h3>
+                    <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-8 lg:self-start">
+                        <div className="relative aspect-[4/3] overflow-hidden bg-secondary md:aspect-[16/9]">
+                            {industries.map(({ slug, imageAlt }, index) => {
+                                const isShown = index === photo.shown;
+                                // Only the first photo is in the page until the section is close.
+                                if (!near && !isShown) return null;
+                                const isSliding = isShown && photo.previous !== null;
+                                return (
+                                    <div
+                                        key={slug}
+                                        aria-hidden={!isShown}
+                                        className={cn("absolute inset-0 overflow-hidden", isShown ? "z-10" : index !== photo.previous && "invisible", isSliding && "photo-slide")}
+                                    >
+                                        <img
+                                            ref={(element) => { photos.current[index] = element; }}
+                                            {...industryPhoto(slug)}
+                                            sizes="(min-width: 1024px) 60vw, 100vw"
+                                            alt={imageAlt}
+                                            decoding="async"
+                                            loading={near ? "eager" : "lazy"}
+                                            fetchPriority={isShown ? "auto" : "low"}
+                                            data-current={isShown || undefined}
+                                            className={cn("h-full w-full object-cover", isSliding && "photo-slide-inner")}
+                                        />
+                                    </div>
+                                );
+                            })}
                         </div>
-
-                        <div className="flex flex-col gap-4 text-gray-600 leading-relaxed">
-                            {activeContent.description.map((paragraph, index) => (
-                                <p key={index} className="text-sm md:text-base">
-                                    {paragraph}
-                                </p>
-                            ))}
+                        <div className="mt-8 grid gap-6 md:grid-cols-[1fr_1.6fr]">
+                            <h3 className="text-3xl font-bold leading-tight text-secondary">{current.title}</h3>
+                            <div>
+                                <p className="text-lg leading-relaxed text-muted-foreground">{current.text}</p>
+                                <ul className="mt-5 flex flex-wrap gap-2">
+                                    {current.systems.map((system) => (
+                                        <li key={system}>
+                                            <Link to={categoryPath(system)} className="block border border-border px-4 py-2 font-semibold text-secondary transition-colors hover:border-primary hover:text-primary-deep">
+                                                {system}
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
                         </div>
-
-                        <Link to={"/projects"}>
-                            <button className="cursor-pointer flex items-center w-fit gap-2 text-green-600 font-semibold hover:gap-3 transition-all duration-300 mt-2 bg-transparent hover:bg-primary px-4 py-3 hover:text-white">
-                                See Industries
-                                <svg
-                                    className="w-5 h-5"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={2}
-                                        d="M9 5l7 7-7 7"
-                                    />
-                                </svg>
-                            </button>
-                        </Link>
                     </div>
-                </div>
+                </Reveal>
             </div>
-        </div>
+        </section>
     );
 }

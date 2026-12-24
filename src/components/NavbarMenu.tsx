@@ -1,218 +1,200 @@
-import { useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { Link } from "react-router-dom"
-import { Menu, X, ChevronDown } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import Logo from "@/assets/imgs/Logo.png";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useInView } from "framer-motion";
+import { Link, useLocation } from "react-router-dom";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import Logo from "@/components/Logo";
+import { categoryPath } from "@/data/ProductCategories";
+import { cn } from "@/lib/utils";
+
+interface NavItem {
+    title: string;
+    link?: string;
+    /** Paths that mark this item as the current page. */
+    match: string;
+    children?: { title: string; link: string }[];
+}
+
+const NAV_ITEMS: NavItem[] = [
+    { title: "Home", link: "/", match: "^/$" },
+    {
+        title: "Our Company",
+        match: "^/(about|brands|industries|locations|company-profile)",
+        children: [
+            { title: "About Us", link: "/about" },
+            { title: "Industries", link: "/industries" },
+            { title: "Where We Work", link: "/locations" },
+            { title: "Our Brands", link: "/brands" },
+            { title: "Company Profile", link: "/company-profile" },
+        ],
+    },
+    {
+        title: "Products",
+        match: "^/products",
+        children: [
+            { title: "All Products", link: "/products" },
+            { title: "Fire Pumps", link: categoryPath("Fire Pumps") },
+            { title: "Valves", link: categoryPath("Valves") },
+            { title: "Lifts & Elevators", link: categoryPath("Lifts and Elevators") },
+            { title: "Personal Protective Equipment", link: categoryPath("Personal Protective Equipment") },
+            { title: "MS Pipes", link: categoryPath("MS Pipes") },
+        ],
+    },
+    { title: "Our Projects", link: "/projects", match: "^/projects" },
+    { title: "Blog", link: "/blog", match: "^/blog" },
+    { title: "Contact Us", link: "/contact", match: "^/contact" },
+];
+
+/** Pages that open with a dark hero the navbar can sit on top of. */
+const HERO_PAGES = /^\/($|about|brands|industries|locations|projects|products|contact|blog)/;
 
 export default function Navbar() {
-    const [isOpen, setIsOpen] = useState(false)
+    const { pathname, search } = useLocation();
+    // Watches a strip at the top of the page instead of listening to every scroll event.
+    const topRef = useRef<HTMLDivElement>(null);
+    const scrolled = !useInView(topRef, { initial: true });
+    const [openedAt, setOpenedAt] = useState<string | null>(null);
 
-    const toggleMenu = () => setIsOpen(!isOpen)
+    // The mobile menu belongs to the page it was opened on, so navigating closes it.
+    const location = pathname + search;
+    const isOpen = openedAt === location;
+    const hasHero = HERO_PAGES.test(pathname);
+    const solid = scrolled || isOpen || !hasHero;
+
+    const linkClass = (active: boolean) => cn(
+        "relative flex items-center gap-1 py-2 text-[15px] font-semibold outline-none transition-colors duration-300 focus-visible:underline focus-visible:underline-offset-8",
+        solid ? "text-secondary hover:text-primary-deep" : "text-white hover:text-primary",
+        active && solid && "text-primary-deep",
+    );
 
     return (
-        <nav className="bg-secondary border-b border-primary/50 text-secondary-foreground sticky top-0 z-50">
-            <div className="container mx-auto px-5 md:px-10">
-                <div className="flex items-center justify-between h-20">
-                    {/* Logo */}
-                    <Link to="/">
-                        <img src={Logo} className="object-center object-cover w-45" />
-                    </Link>
-
-                    {/* Desktop Navigation */}
-                    <div className="hidden md:flex items-center gap-8 select-none">
-                        <Link to="/" className="text-sm text-secondary-foreground hover:text-primary transition-colors font-medium">
-                            Home
-                        </Link>
-                        {/* Our Company Dropdown */}
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <button className="text-sm flex items-center gap-1 text-secondary-foreground hover:text-primary transition-colors font-medium">
-                                    Our Company
-                                    <ChevronDown className="w-4 h-4" />
-                                </button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="start" className="bg-secondary border-primary/10">
-                                <Link to="/about" className="w-full">
-                                    <DropdownMenuItem className="text-secondary-foreground hover:text-primary hover:bg-secondary/50 cursor-pointer">
-                                        About Us
-                                    </DropdownMenuItem>
-                                </Link>
-                                <Link to="/brands" className="w-full">
-                                    <DropdownMenuItem className="text-secondary-foreground hover:text-primary hover:bg-secondary/50 cursor-pointer">
-                                        Our Brands
-                                    </DropdownMenuItem>
-                                </Link>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
-
-                        {/* Products Dropdown */}
-
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <button className="text-sm flex items-center gap-1 text-secondary-foreground hover:text-primary transition-colors font-medium">
-                                    Products
-                                    <ChevronDown className="w-4 h-4" />
-                                </button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="start" className="bg-secondary border-primary/10">
-                                <Link to="/products?category=Fire Pumps" className="w-full">
-                                    <DropdownMenuItem className="text-secondary-foreground hover:text-primary hover:bg-secondary/50 cursor-pointer">
-                                        Fire Pumps
-                                    </DropdownMenuItem>
-                                </Link>
-                                <Link to="/products?category=Valves" className="w-full">
-                                    <DropdownMenuItem className="text-secondary-foreground hover:text-primary hover:bg-secondary/50 cursor-pointer">
-                                        Valves
-                                    </DropdownMenuItem>
-                                </Link>
-                                <Link to="/products?category=Lifts and Elevators" className="w-full">
-                                    <DropdownMenuItem className="text-secondary-foreground hover:text-primary hover:bg-secondary/50 cursor-pointer">
-                                        Lifts & Elevators
-                                    </DropdownMenuItem>
-                                </Link>
-                                <Link to="/products?category=Personal Protective Equipment" className="w-full">
-                                    <DropdownMenuItem className="text-secondary-foreground hover:text-primary hover:bg-secondary/50 cursor-pointer">
-                                        Personal Protective Equipment
-                                    </DropdownMenuItem>
-                                </Link>
-                                <Link to="/products?category=MS Pipes" className="w-full">
-                                    <DropdownMenuItem className="text-secondary-foreground hover:text-primary hover:bg-secondary/50 cursor-pointer">
-                                        MS Pipes
-                                    </DropdownMenuItem>
-                                </Link>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
-
-                        <Link to="/projects" className="text-sm text-secondary-foreground hover:text-primary transition-colors font-medium">
-                            Our Projects
+        <>
+            <div ref={topRef} aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-10" />
+            <header
+                className={cn(
+                    "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-500",
+                    solid ? "border-border bg-white shadow-[0_8px_30px_-16px_rgba(16,32,44,0.25)]" : "border-transparent bg-transparent",
+                )}
+            >
+                <nav aria-label="Main" className="container mx-auto page-gutter">
+                    <div className={cn("flex h-20 items-center justify-between transition-[translate] duration-500 ease-out", !solid && "lg:translate-y-4")}>
+                        <Link to="/" aria-label="Echelon Industries home" className="relative block shrink-0">
+                            <Logo
+                                variant="light"
+                                className={cn("h-9 origin-left transition-[opacity,scale] duration-500", solid ? "opacity-0" : "opacity-100 xl:scale-120")}
+                            />
+                            <Logo
+                                variant="dark"
+                                className={cn("absolute left-0 top-0 h-9 origin-left transition-[opacity,scale] duration-500", solid ? "opacity-100" : "opacity-0 xl:scale-120")}
+                            />
                         </Link>
 
-                        <Link to="/blog" className="text-sm text-secondary-foreground hover:text-primary transition-colors font-medium">
-                            Blog
-                        </Link>
+                        <div className="hidden select-none items-center gap-5 lg:flex xl:gap-8">
+                            {NAV_ITEMS.map((item) => {
+                                const active = new RegExp(item.match).test(pathname);
+                                const underline = active && (
+                                    <motion.span layoutId="nav-underline" className="absolute inset-x-0 bottom-0 h-0.5 bg-primary" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+                                );
 
-                        <Link to="/contact" className="text-sm text-secondary-foreground hover:text-primary transition-colors font-medium">
-                            Contact Us
-                        </Link>
-                    </div>
+                                if (!item.children) {
+                                    return (
+                                        <Link key={item.title} to={item.link!} aria-current={active ? "page" : undefined} className={linkClass(active)}>
+                                            {item.title}
+                                            {underline}
+                                        </Link>
+                                    );
+                                }
 
-                    {/* CTA Button and Mobile Menu Toggle */}
-                    <div className="flex items-center gap-4">
-                        <Link to={"/contact"}>
-                            <Button className="hover:bg-accent hover:text-accent-foreground hidden sm:inline-flex font-medium">
-                                Get In Touch
-                            </Button>
-                        </Link>
-
-                        {/* Mobile Menu Button */}
-                        <motion.button
-                            whileTap={{ scale: 0.95 }}
-                            onClick={toggleMenu}
-                            className="md:hidden p-2 hover:bg-neutral-800 rounded-lg transition-colors border border-primary/20"
-                            aria-label="Toggle menu"
-                        >
-                            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-                        </motion.button>
-                    </div>
-                </div>
-
-                {/* Mobile Navigation */}
-                <AnimatePresence>
-                    {isOpen && (
-                        <motion.div 
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.3, ease: "easeInOut" }}
-                            className="md:hidden overflow-hidden pb-6 border-t border-primary/30"
-                        >
-                            <div className="flex flex-col gap-1 pt-4">
-                                <motion.div initial={{ x: -10, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.1 }}>
-                                    <Link
-                                        to="/"
-                                        className="text-primary-foreground hover:text-primary transition-colors font-medium px-2 py-3 flex items-center justify-between"
-                                        onClick={() => setIsOpen(false)}
-                                    >
-                                        Home
-                                    </Link>
-                                </motion.div>
-
-                                {/* Mobile Our Company Dropdown */}
-                                <motion.div initial={{ x: -10, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.2 }} className="px-2">
-                                    <DropdownMenu>
-                                        <DropdownMenuTrigger asChild>
-                                            <button className="flex items-center gap-1 text-primary-foreground hover:text-primary transition-colors font-medium w-full py-3">
-                                                Our Company
-                                                <ChevronDown className="w-4 h-4" />
-                                            </button>
+                                return (
+                                    <DropdownMenu key={item.title} modal={false}>
+                                        <DropdownMenuTrigger className={cn(linkClass(active), "group cursor-pointer")}>
+                                            {item.title}
+                                            <ChevronDown className="size-4 transition-transform duration-300 group-data-[state=open]:rotate-180" />
+                                            {underline}
                                         </DropdownMenuTrigger>
-                                        <DropdownMenuContent align="start" className="bg-secondary border-primary/10">
-                                            <DropdownMenuItem className="text-primary-foreground hover:text-primary hover:bg-secondary/60 cursor-pointer">
-                                                <Link to="/about" className="w-full">
-                                                    About Us
-                                                </Link>
-                                            </DropdownMenuItem>
-                                            <DropdownMenuItem className="text-primary-foreground hover:text-primary hover:bg-secondary/60 cursor-pointer">
-                                                <Link to="/brands" className="w-full">
-                                                    Our Brands
-                                                </Link>
-                                            </DropdownMenuItem>
+                                        <DropdownMenuContent align="start" sideOffset={12} className="min-w-52 border-border bg-white p-2">
+                                            {item.children.map((child) => (
+                                                <DropdownMenuItem key={child.title} asChild className="cursor-pointer px-3 py-2.5 font-medium text-secondary focus:bg-surface focus:text-primary-deep">
+                                                    <Link to={child.link}>{child.title}</Link>
+                                                </DropdownMenuItem>
+                                            ))}
                                         </DropdownMenuContent>
                                     </DropdownMenu>
-                                </motion.div>
+                                );
+                            })}
+                        </div>
 
-                                <motion.div initial={{ x: -10, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.3 }}>
-                                    <Link
-                                        to="/products"
-                                        className="text-primary-foreground hover:text-primary transition-colors font-medium px-2 py-3 flex items-center justify-between"
-                                        onClick={() => setIsOpen(false)}
-                                    >
-                                        Products
-                                    </Link>
-                                </motion.div>
+                        <div className="flex items-center gap-4">
+                            <Link
+                                to="/contact"
+                                className={cn(
+                                    "hidden bg-primary px-6 py-3 text-sm font-bold text-secondary transition-colors duration-300 active:translate-y-px sm:block",
+                                    solid ? "hover:bg-secondary hover:text-white" : "hover:bg-white hover:text-secondary",
+                                )}
+                            >
+                                Get In Touch
+                            </Link>
+                            <button
+                                type="button"
+                                onClick={() => setOpenedAt(isOpen ? null : location)}
+                                aria-label="Toggle menu"
+                                aria-expanded={isOpen}
+                                className={cn("p-2 transition-colors duration-300 lg:hidden", solid ? "text-secondary" : "text-white")}
+                            >
+                                {isOpen ? <X className="size-7" /> : <Menu className="size-7" />}
+                            </button>
+                        </div>
+                    </div>
 
-                                <motion.div initial={{ x: -10, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.4 }}>
-                                    <Link
-                                        to="/projects"
-                                        className="text-primary-foreground hover:text-primary transition-colors font-medium px-2 py-3 flex items-center justify-between"
-                                        onClick={() => setIsOpen(false)}
-                                    >
-                                        Our Projects
-                                    </Link>
-                                </motion.div>
-
-                                <motion.div initial={{ x: -10, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.45 }}>
-                                    <Link
-                                        to="/blog"
-                                        className="text-primary-foreground hover:text-primary transition-colors font-medium px-2 py-3 flex items-center justify-between"
-                                        onClick={() => setIsOpen(false)}
-                                    >
-                                        Blog
-                                    </Link>
-                                </motion.div>
-
-                                <motion.div initial={{ x: -10, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.5 }}>
-                                    <Link
-                                        to="/contact"
-                                        className="text-primary-foreground hover:text-primary transition-colors font-medium px-2 py-3 flex items-center justify-between"
-                                        onClick={() => setIsOpen(false)}
-                                    >
-                                        Contact Us
-                                    </Link>
-                                </motion.div>
-
-                                <motion.div initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.6 }} className="pt-2">
-                                    <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold h-12">
+                    <AnimatePresence>
+                        {isOpen && (
+                            <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: "auto", opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                                className="overflow-hidden lg:hidden"
+                            >
+                                <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border pb-6 pt-2">
+                                    {NAV_ITEMS.map((item, index) => (
+                                        <motion.div
+                                            key={item.title}
+                                            initial={{ x: -16, opacity: 0 }}
+                                            animate={{ x: 0, opacity: 1 }}
+                                            transition={{ delay: 0.05 * index }}
+                                            className="border-b border-border"
+                                        >
+                                            {item.children ? (
+                                                <details className="group">
+                                                    <summary className="flex cursor-pointer list-none items-center justify-between py-3.5 font-semibold text-secondary [&::-webkit-details-marker]:hidden">
+                                                        {item.title}
+                                                        <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
+                                                    </summary>
+                                                    <div className="flex flex-col pb-3 pl-4">
+                                                        {item.children.map((child) => (
+                                                            <Link key={child.title} to={child.link} onClick={() => setOpenedAt(null)} className="py-2 text-muted-foreground">
+                                                                {child.title}
+                                                            </Link>
+                                                        ))}
+                                                    </div>
+                                                </details>
+                                            ) : (
+                                                <Link to={item.link!} onClick={() => setOpenedAt(null)} className="block py-3.5 font-semibold text-secondary">
+                                                    {item.title}
+                                                </Link>
+                                            )}
+                                        </motion.div>
+                                    ))}
+                                    <Link to="/contact" onClick={() => setOpenedAt(null)} className="mt-5 block bg-primary py-4 text-center font-bold text-secondary">
                                         Get In Touch
-                                    </Button>
-                                </motion.div>
-                            </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-            </div>
-        </nav>
-    )
+                                    </Link>
+                                </div>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                </nav>
+            </header>
+            {!hasHero && <div aria-hidden="true" className="h-20" />}
+        </>
+    );
 }

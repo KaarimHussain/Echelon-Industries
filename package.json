@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build --manifest && vite build --ssr src/entry-server.tsx --outDir node_modules/.prerender --emptyOutDir --logLevel warn && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -28,7 +28,6 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-fast-marquee": "^1.6.5",
-    "react-helmet-async": "^3.0.0",
     "react-pageflip": "^2.0.3",
     "react-pdf": "^10.4.1",
     "react-router-dom": "^7.9.4",

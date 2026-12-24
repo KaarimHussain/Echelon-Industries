@@ -1,6 +1,6 @@
 import Elevators1 from "@/assets/imgs/Products/Elevators1.png";
 import Elevators2 from "@/assets/imgs/Products/Elevators2.png";
-import Elevators3 from "@/assets/imgs/Products/Elevators3.png";
+import Elevators3 from "@/assets/imgs/Products/Elevators3.webp";
 import Elevators4 from "@/assets/imgs/Products/Elevators4.png";
 import Elevators5 from "@/assets/imgs/Products/Elevators5.png";
 

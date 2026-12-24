@@ -28,7 +28,15 @@ export function formatDate(timestamp: number): string {
         year: "numeric",
         month: "long",
         day: "numeric",
+        // Fixed so the date written at build time matches the one in the browser.
+        timeZone: "Asia/Karachi",
     });
+}
+
+/** Cuts a description at a word, at the length search results show. */
+export function shorten(text: string, max = 155): string {
+    if (text.length <= max) return text;
+    return `${text.slice(0, max - 1).replace(/[\s,;:.]+\S*$/, "")}…`;
 }
 
 export function stripHtml(html: string): string {

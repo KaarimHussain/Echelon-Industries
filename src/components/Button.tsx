@@ -1,70 +1,44 @@
-import { ArrowUpRight } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import { motion } from "framer-motion";
+import { ArrowUpRight, type LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
+import { cn } from "@/lib/utils";
 
 interface EchIndusButtonProps {
     text?: string;
+    to?: string;
     icon?: LucideIcon;
+    /** "solid" is the main action. "outline" is a second choice on dark backgrounds. */
+    variant?: "solid" | "outline" | "dark";
+    className?: string;
 }
 
-export default function EchIndusButton({
-    text = "Explore More",
-    icon: Icon = ArrowUpRight,
-}: EchIndusButtonProps) {
-    return (
-        <Link to={"/contact"}>
-            <motion.div
-                className="relative flex w-[220px] h-[56px] cursor-pointer overflow-hidden border-4 border-primary"
-                whileHover="hover"
-                initial="initial"
-            >
-                {/* Left / Text section */}
-                <motion.div
-                    className="flex items-center justify-center bg-transparent text-primary-foreground overflow-hidden"
-                    variants={{
-                        initial: { flex: 1, opacity: 1, display: "block", padding: "12px 20px" },
-                        hover: { flex: 0, opacity: 0, display: "none", padding: "0" },
-                    }}
-                    transition={{
-                        type: "spring",
-                        stiffness: 120,
-                        damping: 18,
-                    }}
-                >
-                    <span className="text-lg font-semibold whitespace-nowrap">
-                        {text}
-                    </span>
-                </motion.div>
+const variants = {
+    solid: { button: "bg-primary text-secondary hover:text-secondary", tile: "bg-white" },
+    outline: { button: "text-white ring-2 ring-inset ring-white hover:text-secondary", tile: "bg-white" },
+    dark: { button: "bg-secondary text-white hover:text-secondary", tile: "bg-white" },
+};
 
-                {/* Right / Icon section */}
-                <motion.div
-                    className="flex items-center justify-center bg-primary text-primary-foreground px-3 "
-                    variants={{
-                        initial: { flex: 0 },
-                        hover: { flex: 1 },
-                    }}
-                    transition={{
-                        type: "spring",
-                        stiffness: 120,
-                        damping: 18,
-                    }}
-                >
-                    <motion.div
-                        variants={{
-                            initial: { rotate: 0, scale: 1 },
-                            hover: { rotate: 45, scale: 1.1 },
-                        }}
-                        transition={{
-                            type: "spring",
-                            stiffness: 250,
-                            damping: 15,
-                        }}
-                    >
-                        <Icon className="w-6 h-6" />
-                    </motion.div>
-                </motion.div>
-            </motion.div>
+/** Main call-to-action link. A panel sweeps across it on hover. */
+export default function EchIndusButton({
+    text = "Request a Quote",
+    to = "/contact",
+    icon: Icon = ArrowUpRight,
+    variant = "solid",
+    className,
+}: EchIndusButtonProps) {
+    const styles = variants[variant];
+
+    return (
+        <Link
+            to={to}
+            className={cn(
+                "group/cta relative inline-flex h-14 items-center gap-3 overflow-hidden px-7 text-lg font-bold outline-none transition-colors duration-300 focus-visible:ring-4 focus-visible:ring-white active:translate-y-px",
+                styles.button,
+                className,
+            )}
+        >
+            <span className={cn("absolute inset-0 origin-left scale-x-0 transition-[scale] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:scale-x-100", styles.tile)} />
+            <span className="relative">{text}</span>
+            <Icon className="relative size-5 transition-[rotate] duration-300 group-hover/cta:rotate-45" />
         </Link>
     );
 }

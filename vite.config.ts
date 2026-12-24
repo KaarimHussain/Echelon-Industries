@@ -6,6 +6,8 @@ import { defineConfig } from "vite"
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // Bundled into the build-time renderer because Node cannot read its default export.
+  ssr: { noExternal: ["react-fast-marquee"] },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

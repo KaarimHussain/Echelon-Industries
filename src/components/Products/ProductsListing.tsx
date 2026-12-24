@@ -1,29 +1,24 @@
+import { useDragScroll } from "@/hooks/use-drag-scroll";
 import { useState, useEffect } from 'react';
-import { useSearchParams, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, MapPin, Package, Calendar, MessageCircle, Loader2 } from 'lucide-react';
-import { categories, productsData } from "@/data/ProductListingData"
+import { productCategories, type ProductCategory } from "@/data/ProductCategories"
+import { productsData } from "@/data/ProductListingData"
+import { allCities } from "@/data/Locations"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Button } from "@/components/ui/button"
 import { toast } from "sonner";
 
-const PAKISTAN_CITIES = [
-    "Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad",
-    "Multan", "Peshawar", "Quetta", "Sialkot", "Hyderabad",
-    "Gujranwala", "Sargodha", "Bahawalpur", "Sukkur"
-];
-
 const TIMING_OPTIONS = [
     "ASAP", "Within 1 Month", "1-3 Months", "3+ Months", "Just Researching"
 ];
 
-export default function ProductsListing() {
-    const [searchParams] = useSearchParams();
-    const { hash } = useLocation();
-    const categoryParam = searchParams.get('category');
-
-    const [selectedCategory, setSelectedCategory] = useState(categoryParam || "Fire Pumps");
+/** Shows one product range, or an overview of all ranges when no category is given. */
+export default function ProductsListing({ category }: { category?: ProductCategory }) {
+    const strip = useDragScroll<HTMLDivElement>();
+    const { hash, key } = useLocation();
     const [selectedProductForInquiry, setSelectedProductForInquiry] = useState<any>(null);
     const [isInquiryModalOpen, setIsInquiryModalOpen] = useState(false);
 
@@ -36,23 +31,13 @@ export default function ProductsListing() {
     const [message, setMessage] = useState("");
     const [loader, setLoader] = useState(false);
 
-    const [searchQuery,] = useState("");
-
-    // Update selected category when URL parameter changes
+    // Someone who picks a range from a menu wants the products. Someone arriving from search starts at the top.
     useEffect(() => {
-        if (categoryParam && categories.includes(categoryParam)) {
-            setSelectedCategory(categoryParam);
+        const cameFromLink = key !== 'default' && category;
+        if (hash === '#product-listing' || cameFromLink) {
+            document.getElementById('product-listing')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-    }, [categoryParam]);
-
-    useEffect(() => {
-        const section = document.getElementById('product-listing');
-        if (section) {
-            if (hash === '#product-listing' || categoryParam) {
-                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-    }, [categoryParam, hash]);
+    }, [category, hash, key]);
 
     const handleInquiryClick = (productData: any) => {
         setSelectedProductForInquiry(productData);
@@ -107,73 +92,80 @@ export default function ProductsListing() {
         }
     };
 
-    const filteredProducts = productsData.filter(p => {
-        const matchesCategory = p.category === selectedCategory;
-        const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            p.description.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchesCategory && matchesSearch;
-    });
+    const products = category ? productsData.filter((item) => item.category === category.name) : [];
 
     return (
         <div className="min-h-screen w-full relative">
-            <div className="grid grid-cols-12">
+            <div className="container mx-auto page-gutter grid grid-cols-12">
                 {/* Sidebar */}
-                <div className="col-span-12 lg:col-span-3 relative">
-                    <div className="min-h-screen sticky top-0 bg-secondary ps-10">
-                        <div className="py-8">
-                            {categories.map((category) => (
-                                <div key={category} className="relative overflow-y-auto">
-                                    <button
-                                        onClick={() => setSelectedCategory(category)}
-                                        className={`w-full text-left px-8 py-4 transition-all duration-200 relative ${selectedCategory === category
-                                            ? "text-white font-semibold"
-                                            : "text-gray-400 hover:text-gray-200 font-medium"
+                <div className={`relative col-span-12 min-w-0 lg:col-span-3 lg:block ${category ? "" : "hidden"}`}>
+                    <nav aria-label="Product ranges" className="sticky top-20 bg-white lg:border-r border-border">
+                        <div ref={strip} className="-mx-5 flex gap-2 overflow-x-auto px-5 pt-8 [scrollbar-width:none] md:-mx-10 md:px-10 lg:mx-0 lg:block lg:overflow-visible lg:px-0 lg:py-8">
+                            {productCategories.map((item) => {
+                                const active = item.slug === category?.slug;
+                                return (
+                                    <Link
+                                        key={item.slug}
+                                        to={`/products/${item.slug}`}
+                                        aria-current={active ? "page" : undefined}
+                                        className={`relative block shrink-0 whitespace-nowrap border border-border px-5 py-3 transition-colors lg:whitespace-normal lg:border-x-0 lg:border-t-0 lg:px-8 lg:py-4 duration-200 ${active
+                                            ? "bg-surface font-semibold text-primary-deep"
+                                            : "font-medium text-muted-foreground hover:text-secondary"
                                             }`}
-                                        style={{ borderBottom: '1px solid rgba(255,255,255,0.1)' }}
                                     >
-                                        {category}
-                                    </button>
-                                    {selectedCategory === category && (
-                                        <div
-                                            className="absolute right-0 top-1/2 transform -translate-y-1/2"
-                                            style={{
-                                                width: 0, height: 0,
-                                                borderTop: '12px solid transparent',
-                                                borderBottom: '12px solid transparent',
-                                                borderRight: '12px solid #f5f5f5'
-                                            }}
-                                        />
-                                    )}
-                                </div>
-                            ))}
+                                        {item.name}
+                                        {active && <span aria-hidden="true" className="absolute right-0 top-1/2 hidden size-0 lg:block -translate-y-1/2 border-y-[12px] border-r-[12px] border-y-transparent border-r-primary" />}
+                                    </Link>
+                                );
+                            })}
                         </div>
-                    </div>
+                    </nav>
                 </div>
 
                 {/* Products Grid */}
-                <div className="col-span-12 lg:col-span-9" id='product-listing'>
-                    <div className="p-8">
-                        <h1 className="text-4xl font-bold text-gray-800 mb-2">
-                            {selectedCategory}
-                        </h1>
-                        <p className="text-muted-foreground mb-8">Click on any product to request a quote or more information.</p>
+                <div className="col-span-12 lg:col-span-9 scroll-mt-20" id='product-listing'>
+                    <div className="py-8 lg:pl-8">
+                        <h2 className="mb-2 text-4xl font-bold text-secondary">{category ? `${category.name} range` : "Choose a product range"}</h2>
+                        <p className="mb-8 text-muted-foreground">{category ? "Select a product to request a quote or a datasheet." : "Each range lists its products with photos and a quote form."}</p>
 
-                        {filteredProducts.length > 0 ? (
+                        {!category ? (
+                            <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+                                {productCategories.map((item) => {
+                                    const range = productsData.filter((product) => product.category === item.name);
+                                    return (
+                                        <li key={item.slug}>
+                                            <Link to={`/products/${item.slug}`} className="group flex h-full flex-col border border-border bg-white transition-colors duration-300 hover:border-primary">
+                                                <span className="block h-52 overflow-hidden bg-muted">
+                                                    <img src={range[0].image} alt={range[0].name} loading="lazy" decoding="async" className="h-full w-full object-contain transition-[scale] duration-700 group-hover:scale-105" />
+                                                </span>
+                                                <span className="flex flex-grow flex-col gap-2 p-6">
+                                                    <span className="text-2xl font-bold leading-tight text-secondary group-hover:text-primary-deep">{item.label}</span>
+                                                    <span className="leading-relaxed text-muted-foreground">{item.summary}</span>
+                                                    <span className="mt-auto pt-2 font-semibold text-primary-deep">{range.length} products</span>
+                                                </span>
+                                            </Link>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        ) : (
                             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                                {filteredProducts.map((p) => (
+                                {products.map((p) => (
                                     <div
                                         key={p.id}
                                         onClick={() => handleInquiryClick(p)}
-                                        className="group bg-white overflow-hidden hover:shadow-2xl transition-all duration-500 h-full border border-zinc-100 cursor-pointer flex flex-col"
+                                        className="group bg-white overflow-hidden transition-colors duration-300 h-full border border-zinc-200 hover:border-primary cursor-pointer flex flex-col"
                                     >
                                         <div className="relative h-64 bg-muted overflow-hidden flex items-center justify-center">
                                             <img
                                                 src={p.image}
                                                 alt={p.name}
+                                                loading="lazy"
+                                                decoding="async"
                                                 className="w-full h-full object-contain object-center group-hover:scale-110 transition-transform duration-700"
                                             />
                                             <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors duration-500 flex items-center justify-center">
-                                                <div className="bg-white text-primary px-6 py-2 rounded-full font-bold opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500 shadow-xl">
+                                                <div className="bg-white text-primary-deep px-6 py-2 rounded-full font-bold opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500 shadow-xl">
                                                     Request Info
                                                 </div>
                                             </div>
@@ -189,10 +181,6 @@ export default function ProductsListing() {
                                     </div>
                                 ))}
                             </div>
-                        ) : (
-                            <div className="text-center py-20">
-                                <p className="text-2xl text-gray-400">No products found</p>
-                            </div>
                         )}
                     </div>
                 </div>
@@ -207,7 +195,7 @@ export default function ProductsListing() {
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             onClick={() => setIsInquiryModalOpen(false)}
-                            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+                            className="absolute inset-0 bg-black/70"
                         />
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -230,7 +218,7 @@ export default function ProductsListing() {
                                         <img src={selectedProductForInquiry?.image} className="w-full h-full object-cover" alt="" />
                                     </div>
                                     <h2 className="text-2xl font-bold text-foreground mb-2">{selectedProductForInquiry?.name}</h2>
-                                    <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full uppercase tracking-wider mb-4">
+                                    <span className="inline-block px-3 py-1 bg-primary/10 text-primary-deep text-xs font-bold rounded-full uppercase tracking-wider mb-4">
                                         {selectedProductForInquiry?.category}
                                     </span>
                                     <p className="text-sm text-muted-foreground leading-relaxed italic">
@@ -241,7 +229,7 @@ export default function ProductsListing() {
                                 {/* Right Side - Form */}
                                 <div className="md:w-7/12 p-10">
                                     <h3 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                                        <Send className="size-5 text-primary" /> Send Inquiry
+                                        <Send className="size-5 text-primary-deep" /> Send Inquiry
                                     </h3>
 
                                     <form className="space-y-4" onSubmit={handleSubmit}>
@@ -280,7 +268,7 @@ export default function ProductsListing() {
                                                     className="flex h-11 w-full rounded-xl border border-input bg-zinc-50/50 px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 appearance-none transition-all cursor-pointer"
                                                 >
                                                     <option value="">Select City</option>
-                                                    {PAKISTAN_CITIES.map(c => <option key={c} value={c}>{c}</option>)}
+                                                    {allCities.map(c => <option key={c} value={c}>{c}</option>)}
                                                 </select>
                                             </div>
                                         </div>

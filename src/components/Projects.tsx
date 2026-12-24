@@ -1,134 +1,75 @@
-import { motion } from "framer-motion";
-import { ArrowDownRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import {
-    Carousel,
-    CarouselContent,
-    CarouselItem,
-} from "@/components/ui/carousel"
-import ProjectCard1 from "@/assets/imgs/ProjectCard.png";
-import ProjectCard2 from "@/assets/imgs/ProjectCard1.png";
-import ProjectCard3 from "@/assets/imgs/ProjectCard2.png";
-import ProjectCard4 from "@/assets/imgs/ProjectCard3.png";
+import { CountUp, ImageReveal, Reveal } from "@/components/Motion";
+import { cn } from "@/lib/utils";
+import FireImage from "@/assets/imgs/ProjectCard1.webp";
+import ElevatorImage from "@/assets/imgs/ProjectCard.webp";
+import HvacrImage from "@/assets/imgs/About/Hero-Bg.webp";
+import DrainageImage from "@/assets/imgs/ProjectCard2.webp";
 
 const ProjectsData = [
     {
-        title: "Reliable Fire Fighting Solutions for Ultimate Safety",
-        description: "Installation and maintenance of sophisticated fire fighting systems, ensuring maximum protection and compliance for industrial environments.",
-        image: ProjectCard1
+        title: "Fire Fighting Systems",
+        description: "Hydrants, sprinklers, pumps and alarms, installed and maintained.",
+        image: FireImage
     },
     {
-        title: "Future-Ready Elevators for Smart Infrastructure",
-        description: "Design and deployment of modern elevator systems, integrating smart technologies for safer and more efficient building transportation.",
-        image: ProjectCard2
+        title: "Lifts and Elevators",
+        description: "Passenger, panoramic and freight lifts for new and existing buildings.",
+        image: ElevatorImage
     },
     {
-        title: "Premium HVACR Solutions for Industrial Excellence",
-        description: "Engineered heating, cooling, and refrigeration systems designed to optimize energy efficiency and maintain precise climate control in industrial facilities.",
-        image: ProjectCard3
+        title: "HVACR Systems",
+        description: "Cooling, heating and refrigeration that holds temperature and saves energy.",
+        image: HvacrImage
     },
     {
-        title: "Comprehensive Drainage System for Industrials",
-        description: "Development and integration of robust drainage systems, managing water flow and preventing flooding to keep facilities safe and operational.",
-        image: ProjectCard4
+        title: "Drainage Systems",
+        description: "Drainage material that keeps water moving and floors dry.",
+        image: DrainageImage
     },
 ]
 
+// Wide and narrow tiles alternate so the two rows interlock.
+const TILE_SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
+
 export default function Projects() {
     return (
-        <section className="min-h-[50vh] w-full bg-secondary overflow-hidden">
-            <div className="container mx-auto pt-10 md:pt-20 pb-10 md:pb-20 px-5 md:px-10 lg:px-25 xl:px-35">
-                <div className="flex flex-col md:flex-row items-start md:items-center gap-8">
-                    <motion.div 
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                        className="flex flex-col justify-center items-start w-full gap-5"
-                    >
-                        <div className="flex flex-col">
-                            <p className="text-xl md:text-2xl font-medium text-primary">
-                                Products
-                            </p>
-                            <h2 className="text-2xl md:text-4xl font-bold text-secondary-foreground">
-                                Awesome products <br className="hidden md:block" /> from industrial company
-                            </h2>
-                        </div>
-                        <Link
-                            to={"/projects"}
-                            className="group flex items-center justify-between gap-2 underline decoration-2 underline-offset-4 md:underline-offset-5 hover:underline-offset-8 decoration-primary text-primary duration-200 transition-all text-base md:text-lg"
-                        >
-                            Awesome Products{" "}
-                            <ArrowDownRight className="group-hover:mx-3 duration-200" />
+        <section className="w-full bg-surface py-20 md:py-28">
+            <div className="container mx-auto page-gutter">
+                <div className="mb-14 flex flex-col justify-between gap-10 md:flex-row md:items-end">
+                    <Reveal>
+                        <p className="mb-3 text-lg font-semibold text-primary-deep">What we deliver</p>
+                        <h2 className="max-w-xl text-balance text-4xl font-bold leading-[1.05] tracking-tight text-secondary md:text-6xl">
+                            Building systems, delivered end to end
+                        </h2>
+                        <Link to="/projects" className="mt-7 group inline-flex items-center gap-2 border-b-2 border-primary pb-1 text-base font-semibold text-primary-deep transition-colors hover:text-secondary md:text-lg">
+                            See Our Projects <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-1.5" />
                         </Link>
-                    </motion.div>
-                    <motion.div 
-                        initial={{ opacity: 0, scale: 0.9, x: 20 }}
-                        whileInView={{ opacity: 1, scale: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                        className="flex flex-row justify-start md:justify-end items-center w-full gap-4 mt-6 md:mt-0"
-                    >
-                        <p className="text-4xl md:text-9xl font-black text-transparent"
-                            style={{
-                                WebkitTextStroke: "2px var(--primary)"
-                            }}
+                    </Reveal>
+                    <Reveal delay={0.15} className="flex items-end gap-4">
+                        <p className="text-7xl font-black leading-[0.8] tracking-tighter text-primary md:text-9xl"><CountUp to={250} suffix="+" /></p>
+                        <p className="font-bold leading-tight text-secondary">Completed<br />Projects</p>
+                    </Reveal>
+                </div>
+
+                <div className="grid gap-4 lg:grid-cols-12">
+                    {ProjectsData.map((project, index) => (
+                        <article
+                            key={project.title}
+                            className={cn("group relative h-[420px] overflow-hidden bg-secondary md:h-[460px]", TILE_SPANS[index])}
                         >
-                            250+
-                        </p>
-                        <p className="hidden md:block  text-base md:text-lg font-bold text-secondary-foreground" style={{ writingMode: "vertical-rl" }}>
-                            Completed <br /> Products
-                        </p>
-                        <p className="block md:hidden text-base md:text-lg font-bold text-secondary-foreground">
-                            Completed <br /> Products
-                        </p>
-                    </motion.div>
+                            <ImageReveal src={project.image} alt={project.title} delay={(index % 2) * 0.12} className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105" />
+                            <div className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-secondary via-secondary/75 to-transparent" />
+                            <div className="absolute inset-x-0 bottom-0 p-7 md:p-9">
+                                <span className="mb-4 block h-1 w-14 origin-left bg-primary transition-transform duration-500 group-hover:scale-x-[2]" />
+                                <h3 className="max-w-md text-2xl font-bold leading-tight text-white md:text-3xl">{project.title}</h3>
+                                <p className="mt-3 max-w-lg leading-relaxed text-white">{project.description}</p>
+                            </div>
+                        </article>
+                    ))}
                 </div>
             </div>
-            <div>
-                <Carousel className="select-none">
-                    <CarouselContent className="overflow-hidden">
-                        {ProjectsData.map((data, index) => (
-                            <CarouselItem
-                                key={index}
-                                className="group basis-full sm:basis-1/2 lg:basis-1/3 xl:basis-1/4 m-0 p-0 border border-zinc-700 hover:border-transparent transition-all duration-300"
-                            >
-                                <motion.div
-                                    initial={{ opacity: 0, y: 30 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                                    className="relative h-[500px] overflow-hidden flex items-end 
-                                transform-gpu transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]
-                                group-hover:scale-[1.08] group-hover:-translate-y-3 group-hover:rotate-x-[5deg]
-                                group-hover:shadow-2xl group-hover:shadow-black/40 rounded-xl"
-                                    style={{
-                                        perspective: "1000px",
-                                    }}
-                                >
-                                    {/* Overlay with text */}
-                                    <div className="absolute z-10 top-0 left-0 h-full w-full flex flex-col justify-end p-10 transition-colors duration-300 bg-gradient-to-t from-black/80 via-black/70 to-black/10">
-                                        <h3 className="text-2xl font-bold transition-colors duration-300 text-primary group-hover:text-white">
-                                            {data.title}
-                                        </h3>
-                                        <p className="text-base md:text-lg font-medium text-secondary-foreground mt-2">
-                                            {data.description}
-                                        </p>
-                                    </div>
-
-                                    {/* Image */}
-                                    <img
-                                        src={data.image}
-                                        alt={data.title}
-                                        className="absolute inset-0 w-full h-full object-cover opacity-100 md:opacity-20 group-hover:opacity-100 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] z-0 group-hover:scale-110"
-                                    />
-                                </motion.div>
-                            </CarouselItem>
-
-                        ))}
-                    </CarouselContent>
-                </Carousel>
-            </div>
         </section>
-    )
-}
+    );
+}

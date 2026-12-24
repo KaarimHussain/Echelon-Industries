@@ -1,128 +1,18 @@
-import { motion } from "framer-motion";
-
-const projects = [
-    {
-        title: "Dental Care Orthodontics, Karachi",
-        image: "/OurProjects/Project-Dental-Care-Orthodontics.png",
-        product: "Vertical Transportation System",
-        consultant: "MB Associates",
-        brand: "ElevateX"
-    },
-    {
-        title: "Nixor College",
-        image: "/OurProjects/Project-Nixor-College.png",
-        product: "Vertical Transportation System",
-        contractor: "Principal Builders",
-        brand: "ElevateX"
-    },
-    {
-        title: "The Citizens Foundation Head Office",
-        image: "/OurProjects/Project-Citizens-Foundation.png",
-        product: "Vertical Transportation System",
-        consultant: "MB Associates",
-        brand: "ElevateX"
-    },
-    {
-        title: "Fluid Technology International Vey",
-        image: "/OurProjects/Project-Fluid-Technology.png",
-        product: "Vertical Transportation System",
-        brand: "ElevateX"
-    },
-    {
-        title: "Office Complex Karachi",
-        image: "/OurProjects/Project-Office-Complex-Karachi.png",
-        product: "Ducting and Accessories"
-    },
-    {
-        title: "Aga Khan University Hospital",
-        image: "/OurProjects/Project-Aga-Khan-Hospital.png",
-        product: "Drainage Material",
-        brand: "H3 Hammer"
-    },
-    {
-        title: "Martin Dow, Quetta",
-        image: "/OurProjects/Project-Martin-Dow.png",
-        product: "Drainage Material",
-        brand: "H3 Hammer"
-    },
-    {
-        title: "Memon Medical Institute Hospital",
-        image: "/OurProjects/Project-Memon-Medical.png",
-        product: "Drainage Materials",
-        brand: "H3 Hammer"
-    },
-    {
-        title: "Administration Building Karachi",
-        image: "/OurProjects/Administration Building Karachi.png",
-        product: "Fire Protection Material, Vertical Transportation System",
-        consultant: "WASO",
-        brand: "Lifeco-Uk, Volkslift"
-    },
-    {
-        title: "Luckyone Mall, Karachi",
-        image: "/OurProjects/Project-Luckyone-Mall.png",
-        product: "Fire Protection System",
-        contractor: "Tungsten Bond",
-        brand: "Lifeco-Uk"
-    },
-    {
-        title: "Dolmen Mall, Karachi",
-        image: "/OurProjects/Project-Dolmen-Mall.png",
-        product: "Fire Protection System",
-        contractor: "360 Engineering",
-        brand: "Lifeco-Uk"
-    },
-    {
-        title: "Pakistan Reinsurance Limited",
-        image: "/OurProjects/Project-Pakistan-Reinsurance.png",
-        product: "Fire Protection System",
-        brand: "Lifeco-Uk"
-    },
-    {
-        title: "Centre Point Tower BAHL",
-        image: "/OurProjects/Project-Centre-Point-Tower.png",
-        product: "Fire Protection System",
-        contractor: "Prime Engineering",
-        brand: "Lifeco-Uk"
-    },
-    {
-        title: "C5 Maakson, Gulber Greens, Islamabad",
-        image: "/OurProjects/Project-C5-Maakson.png",
-        product: "Vertical Transportation System",
-        brand: "Volkslift"
-    },
-    {
-        title: "Hayatabad Medical Complex, Peshawar",
-        image: "/OurProjects/Project-Hayatabad-Medical.png",
-        product: "Vertical Transportation System",
-        brand: "Volkslift"
-    },
-    {
-        title: "The Avenair, Lahore",
-        image: "/OurProjects/Project-Avenair-Lahore.png",
-        product: "Vertical Transportation System",
-        brand: "Volkslift"
-    }
-];
+import { Reveal } from "@/components/Motion";
+import { projects } from "@/data/Projects";
 
 export default function CompanyProjects() {
     return (
-        <section className="py-24 px-5 md:px-10 lg:px-20 xl:px-40 bg-white relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 -z-10"></div>
-            <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-secondary/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 -z-10"></div>
+        <section className="py-24 bg-white relative overflow-hidden">
 
-            <div className="container mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
+            <div className="container mx-auto page-gutter">
+                <Reveal
                     className="mb-20 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-6"
                 >
                     <div>
                         <div className="flex items-center gap-3 mb-4 justify-center md:justify-start">
                             <div className="w-12 h-[2px] bg-primary"></div>
-                            <span className="text-primary font-bold tracking-[0.2em] uppercase text-xs">Excellence in Action</span>
+                            <span className="text-primary-deep font-bold tracking-[0.2em] uppercase text-xs">Completed work</span>
                         </div>
                         <h2 className="text-5xl md:text-7xl font-black text-secondary leading-none uppercase">
                             Our Key <br />
@@ -130,43 +20,41 @@ export default function CompanyProjects() {
                         </h2>
                     </div>
                     <p className="max-w-md text-zinc-500 text-lg border-l-2 border-zinc-100 pl-6 hidden md:block">
-                        A showcase of our most significant contributions across diverse industrial sectors, reflecting our commitment to quality and innovation.
+                        Fire protection, lift and drainage work for hospitals, malls, colleges and offices across Pakistan.
                     </p>
-                </motion.div>
+                </Reveal>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-y-12 gap-x-8">
                     {projects.map((project, index) => (
-                        <motion.div
+                        <Reveal
                             key={index}
-                            initial={{ opacity: 0, y: 40 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: (index % 4) * 0.1 }}
+                            delay={(index % 4) * 0.1}
                             className="flex flex-col group cursor-default"
                         >
-                            <div className="relative aspect-[11/10] overflow-hidden rounded-sm mb-6 shadow-2xl shadow-zinc-200 group-hover:shadow-primary/20 transition-all duration-500">
+                            <div className="relative aspect-[11/10] overflow-hidden rounded-sm mb-6 bg-surface">
                                 <img
                                     src={project.image}
-                                    alt={project.title}
-                                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                                    alt={`${project.title}: ${project.product.toLowerCase()}`}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="w-full h-full object-cover transition-[scale] duration-700 group-hover:scale-110"
                                 />
-                                <div className="absolute inset-0 border-[0px] group-hover:border-[12px] border-white/20 transition-all duration-500 pointer-events-none"></div>
                                 <div className="absolute top-4 left-4">
-                                    <div className="bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-secondary uppercase tracking-wider shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <div className="bg-white px-3 py-1 rounded-full text-[10px] font-bold text-secondary uppercase tracking-wider shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                                         Project #{index + 1}
                                     </div>
                                 </div>
                             </div>
 
                             <div className="flex flex-col flex-grow">
-                                <h3 className="text-xl font-extrabold text-secondary mb-3 leading-tight group-hover:text-primary transition-colors duration-300">
+                                <h3 className="text-xl font-extrabold text-secondary mb-3 leading-tight group-hover:text-primary-deep transition-colors duration-300">
                                     {project.title}
                                 </h3>
 
                                 <div className="mt-auto space-y-4">
                                     {project.product && (
                                         <div className="flex flex-col gap-1">
-                                            <span className="text-[10px] uppercase tracking-widest text-primary font-black">Product</span>
+                                            <span className="text-[10px] uppercase tracking-widest text-primary-deep font-black">Product</span>
                                             <span className="text-sm text-zinc-600 font-medium leading-relaxed">{project.product}</span>
                                         </div>
                                     )}
@@ -185,13 +73,13 @@ export default function CompanyProjects() {
                                         {project.brand && (
                                             <div className="flex flex-col gap-1">
                                                 <span className="text-[9px] uppercase tracking-widest text-zinc-400 font-bold">Brand</span>
-                                                <span className="text-[11px] text-primary font-black truncate">{project.brand}</span>
+                                                <span className="text-[11px] text-primary-deep font-black truncate">{project.brand}</span>
                                             </div>
                                         )}
                                     </div>
                                 </div>
                             </div>
-                        </motion.div>
+                        </Reveal>
                     ))}
                 </div>
             </div>

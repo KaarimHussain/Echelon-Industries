@@ -1,225 +1,92 @@
-import GlobalMapImage from "@/assets/imgs/GlobeMap.png"
-import { Facebook, Linkedin, Instagram, ArrowDownRight, Map, Globe, Phone, Mail } from "lucide-react"
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Email, PhoneNumber, SecondaryPhoneNumber } from "./Content";
-import { useState } from "react";
-import { toast } from "sonner";
+import { useRef } from "react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import GlobeMapImage from "@/assets/imgs/GlobeMap.webp";
+import { Reveal } from "@/components/Motion";
+import { useSettledInView } from "@/hooks/use-settled-in-view";
+import ContactForm from "./ContactForm";
+import { Email, PhoneNumber, SecondaryPhoneNumber, SocialLinks } from "./Content";
+
+const MAP_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3276.7517345773826!2d67.07177427482567!3d24.832117446392154!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33dd6a9ac782d%3A0x796c0d5b1cdaf759!2sEchelon%20Industries!5e1!3m2!1sen!2s!4v1760491665947!5m2!1sen!2s";
+
+const linkClass = "block w-fit text-lg font-semibold text-white transition-colors hover:text-primary md:text-xl";
 
 export default function ContactUs() {
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [message, setMessage] = useState("");
-    const [loader, setLoader] = useState(false);
+    const mapRef = useRef<HTMLDivElement>(null);
+    const { settled } = useSettledInView(mapRef);
 
-    // Email validation function
-    function validateEmail(mail: string) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail);
-    }
-    // Sonner toast notification
-    // Form submission handler
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-
-        // Basic validation
-        if (!name.trim()) {
-            toast.error("Please enter your name.");
-            return;
-        }
-        if (!email.trim() || !validateEmail(email)) {
-            toast.error("Please enter a valid email address.");
-            return;
-        }
-        if (!message.trim()) {
-            toast.error("Please enter your message.");
-            return;
-        }
-
-        setLoader(true);
-
-        try {
-            // Simulate API call (replace with actual API if needed)
-            await new Promise((resolve) => setTimeout(resolve, 1400));
-
-            setName("");
-            setEmail("");
-            setMessage("");
-            toast.success("Message sent! We will get back to you soon.");
-        } catch (error) {
-            toast.error("An error occurred. Please try again later.");
-        } finally {
-            setLoader(false);
-        }
-    };
     return (
-        <>
-            <div className="min-h-screen w-full bg-secondary">
-                <div className="container h-full mx-auto pt-10 md:pt-20 pb-10 md:pb-20 px-5 md:px-10 lg:px-25 xl:px-35 relative"
-                    style={{
-                        background: `url(${GlobalMapImage})`,
-                        backgroundSize: "cover",
-                        backgroundPosition: "center"
-                    }}
-                >
-                    <div className="grid grid-cols-1 lg:grid-cols-2 items-start gap-8 lg:gap-12">
-                        {/* Left Column - Contact Information */}
-                        <div className="flex flex-col justify-start items-start w-full gap-8">
-                            {/* Header */}
-                            <div className="flex flex-col gap-2">
-                                <p className="text-xl md:text-2xl font-medium text-primary">
-                                    Contact
-                                </p>
-                                <h2 className="text-2xl md:text-4xl font-bold text-secondary-foreground">
-                                    We are always ready<br className="hidden md:block" /> to help you and answer<br className="hidden md:block" /> your questions
-                                </h2>
-                            </div>
+        <section className="relative w-full overflow-clip bg-secondary">
+            <img src={GlobeMapImage} alt="" loading="lazy" decoding="async" className="pointer-events-none absolute inset-x-0 top-0 h-full max-h-[900px] w-full object-cover" />
 
-                            {/* Location and Phone - First Row */}
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 w-full">
-                                <div className="flex flex-col gap-3">
-                                    <p className="flex items-center gap-2 text-lg md:text-xl font-semibold text-primary">
-                                        Location <Map />
-                                    </p>
-                                    <span className="text-sm md:text-base text-secondary-foreground leading-relaxed">
-                                        201, 16-C, lane-12, Khayaban e Ittehad, Phase II Ext, DHA, Karachi-75500, Pakistan
-                                    </span>
-                                </div>
-                                <div className="flex flex-col gap-3">
-                                    <p className="flex items-center gap-2 text-lg md:text-xl font-semibold text-primary">
-                                        Phone <Phone />
-                                    </p>
-                                    <a
-                                        href="tel:+922135801075"
-                                        className="text-sm md:text-base text-secondary-foreground hover:text-primary transition-colors"
-                                    >
-                                        {PhoneNumber}
-                                    </a>
-                                    <a
-                                        href="tel:+923074441083"
-                                        className="text-sm md:text-base text-secondary-foreground hover:text-primary transition-colors"
-                                    >
-                                        {SecondaryPhoneNumber}
-                                    </a>
-                                </div>
-                            </div>
+            <div className="container relative mx-auto grid gap-14 page-gutter py-20 md:py-28 lg:grid-cols-12 lg:gap-12">
+                <Reveal className="flex flex-col lg:col-span-5">
+                    <p className="mb-3 text-lg font-semibold text-primary">Contact</p>
+                    <h2 className="text-balance text-4xl font-bold leading-[1.05] tracking-tight text-white md:text-6xl">
+                        Talk to our team in Karachi
+                    </h2>
 
-                            {/* Follow Us and Email - Second Row */}
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 w-full">
-                                <div className="flex flex-col gap-3">
-                                    <p className="flex items-center gap-2 text-lg md:text-xl font-semibold text-primary">
-                                        Follow Us <Globe />
-                                    </p>
-                                    <div className="flex flex-row gap-4 mt-2">
-                                        <a
-                                            href="https://www.facebook.com/p/Echelon-Industries-61555921736727/"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="text-primary hover:text-primary/70 transition-colors"
-                                            aria-label="Facebook"
-                                        >
-                                            <Facebook size={28} />
-                                        </a>
-                                        <a
-                                            href="https://www.linkedin.com/company/echelon-industries/"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="text-primary hover:text-primary/70 transition-colors"
-                                            aria-label="LinkedIn"
-                                        >
-                                            <Linkedin size={28} />
-                                        </a>
-                                        <a
-                                            href="https://www.instagram.com/echelonindustries/?e=12561505-cf3b-4666-b2df-d316bcf7eccf&g=5"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="text-primary hover:text-primary/70 transition-colors"
-                                            aria-label="Instagram"
-                                        >
-                                            <Instagram size={28} />
-                                        </a>
-                                    </div>
-                                </div>
-                                <div className="flex flex-col gap-3">
-                                    <p className="flex items-center gap-2 text-lg md:text-xl font-semibold text-primary">
-                                        Email <Mail />
-                                    </p>
-                                    <a
-                                        href={`mailto:${Email}`}
-                                        className="text-sm md:text-base text-secondary-foreground hover:text-primary transition-colors"
-                                    >
-                                        {Email}
-                                    </a>
-                                </div>
+                    <ul className="mt-12 divide-y divide-white/20 border-y border-white/20">
+                        <li className="flex gap-5 py-6">
+                            <Phone className="mt-1 size-6 shrink-0 text-primary" />
+                            <div className="space-y-1">
+                                <a href="tel:+922135801075" className={linkClass}>{PhoneNumber}</a>
+                                <a href="tel:+923074441083" className={linkClass}>{SecondaryPhoneNumber}</a>
                             </div>
+                        </li>
+                        <li className="flex gap-5 py-6">
+                            <Mail className="mt-1 size-6 shrink-0 text-primary" />
+                            <a href={`mailto:${Email}`} className={`${linkClass} break-all`}>{Email}</a>
+                        </li>
+                        <li className="flex gap-5 py-6">
+                            <MapPin className="mt-1 size-6 shrink-0 text-primary" />
+                            <address className="max-w-[34ch] text-lg not-italic leading-relaxed text-white">
+                                201, 16-C, lane-12, Khayaban e Ittehad, Phase II Ext, DHA, Karachi-75500, Pakistan
+                            </address>
+                        </li>
+                    </ul>
 
-                            {/* Since 2020 - Large Text */}
-                            <div className="mt-8 md:mt-12 w-full overflow-hidden">
-                                <p className="text-6xl md:text-7xl lg:text-8xl font-black text-transparent uppercase "
-                                    style={{
-                                        WebkitTextStroke: "2px var(--primary)"
-                                    }}
-                                >
-                                    Since 2020
-                                </p>
-                            </div>
-                        </div>
-
-                        {/* Right Column - Contact Form */}
-                        <div className="w-full h-full">
-                            <div className="bg-white rounded-lg shadow-lg p-6 md:p-8 lg:p-10 flex flex-col gap-5 h-full">
-                                <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Get In Touch</h2>
-                                <p className="text-sm md:text-base text-gray-600 leading-relaxed">
-                                    Have a question, need a quote, or want to discuss how Echelon Industries can support your operations? Reach out. Our experts are ready to respond promptly and provide the solutions you need. We look forward to partnering with you.
-                                </p>
-
-                                <form className="flex flex-col gap-5 mt-4">
-                                    <Input
-                                        onChange={(e) => setName(e.target.value)}
-                                        type="text"
-                                        placeholder="Your Name"
-                                        name="name"
-                                        autoComplete="name"
-                                        required
-                                        disabled={loader}
-                                        className="border-0 shadow-none outline-0 border-b-2 rounded-none hover:border-primary focus:border-primary focus-visible:ring-0 px-2 py-5 text-base"
-                                    />
-                                    <Input
-                                        onChange={(e) => setEmail(e.target.value)}
-                                        type="email"
-                                        placeholder="Your Email"
-                                        name="email"
-                                        autoComplete="email"
-                                        required
-                                        disabled={loader}
-                                        className="border-0 shadow-none outline-0 border-b-2 rounded-none hover:border-primary focus:border-primary focus-visible:ring-0 px-2 py-5 text-base"
-                                    />
-                                    <Textarea
-                                        onChange={(e) => setMessage(e.target.value)}
-                                        placeholder="Your Message"
-                                        name="message"
-                                        rows={8}
-                                        required
-                                        disabled={loader}
-                                        className="border-0 shadow-none outline-0 border-b-2 rounded-none hover:border-primary focus:border-primary focus-visible:ring-0 resize-none px-2 py-5 text-base"
-                                    />
-                                    <button
-                                        onClick={handleSubmit}
-                                        type="submit"
-                                        className="group flex items-center justify-start gap-2 underline decoration-2 underline-offset-4 md:underline-offset-5 hover:underline-offset-8 decoration-primary text-primary duration-200 transition-all text-base md:text-lg font-semibold mt-2"
-                                    >
-                                        Send Message{" "}
-                                        <ArrowDownRight className="group-hover:mx-3 duration-200" />
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
+                    <div className="mt-8 flex gap-3">
+                        {SocialLinks.map(({ label, icon: Icon, link }) => (
+                            <a
+                                key={label}
+                                href={link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={label}
+                                className="flex size-12 items-center justify-center border border-white/30 text-white transition-colors duration-300 hover:border-primary hover:bg-primary hover:text-secondary"
+                            >
+                                <Icon className="size-5" />
+                            </a>
+                        ))}
                     </div>
 
-                    <div className="mt-20">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3276.7517345773826!2d67.07177427482567!3d24.832117446392154!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33dd6a9ac782d%3A0x796c0d5b1cdaf759!2sEchelon%20Industries!5e1!3m2!1sen!2s!4v1760491665947!5m2!1sen!2s" className="w-full" height="300" allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
+                    <p aria-hidden="true" className="mt-12 text-6xl font-black uppercase leading-none tracking-tight text-transparent [-webkit-text-stroke:2px_var(--primary)] xl:text-7xl max-lg:hidden">
+                        Since 2020
+                    </p>
+                </Reveal>
+
+                <Reveal delay={0.12} className="lg:col-span-7">
+                    <div className="h-full border-t-8 border-primary bg-white p-6 md:p-10 lg:p-12">
+                        <h2 className="text-3xl font-bold tracking-tight text-secondary md:text-4xl">Get In Touch</h2>
+                        <p className="mb-8 mt-3 max-w-[60ch] leading-relaxed text-muted-foreground">
+                            Have a question, need a quote, or want to discuss how Echelon Industries can support your operations? Our experts are ready to help.
+                        </p>
+                        <ContactForm />
                     </div>
-                </div>
+                </Reveal>
             </div>
-        </>
-    )
+
+            <div ref={mapRef} className="relative h-80 w-full bg-secondary md:h-96">
+                {settled && (
+                    <iframe
+                        src={MAP_URL}
+                        title="Echelon Industries office on Google Maps"
+                        className="h-full w-full"
+                        allowFullScreen
+                        referrerPolicy="no-referrer-when-downgrade"
+                    />
+                )}
+            </div>
+        </section>
+    );
 }

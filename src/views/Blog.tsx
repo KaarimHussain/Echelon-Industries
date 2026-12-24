@@ -1,16 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import Seo from "@/components/Seo";
+import CtaBanner from "@/components/CtaBanner";
 import { Calendar, Clock, Tag, ArrowRight, Rss } from "lucide-react";
 import { fetchPosts, formatDate } from "@/lib/blog-api";
+import { useInitialData } from "@/lib/initial-data";
 import type { BlogPost } from "@/types/blog";
 import CustomHero from "@/components/CustomHero";
 
 export default function Blog() {
-    const [posts, setPosts] = useState<BlogPost[]>([]);
-    const [loading, setLoading] = useState(true);
+    const initial = useInitialData();
+    const [posts, setPosts] = useState<BlogPost[]>(initial.posts ?? []);
+    const [loading, setLoading] = useState(!initial.posts);
     const [error, setError] = useState<string | null>(null);
-    const [nextCursor, setNextCursor] = useState<string | null>(null);
+    const [nextCursor, setNextCursor] = useState<string | null>(initial.nextCursor ?? null);
     const [loadingMore, setLoadingMore] = useState(false);
 
     useEffect(() => {
@@ -19,9 +22,10 @@ export default function Blog() {
                 setPosts(res.data);
                 setNextCursor(res.nextCursor);
             })
-            .catch(() => setError("Failed to load posts. Please try again later."))
+            // Posts stored in the page stay visible if the refresh fails.
+            .catch(() => { if (!initial.posts) setError("Failed to load posts. Please try again later."); })
             .finally(() => setLoading(false));
-    }, []);
+    }, [initial.posts]);
 
     const loadMore = async () => {
         if (!nextCursor || loadingMore) return;
@@ -39,42 +43,22 @@ export default function Blog() {
 
     return (
         <>
-            <Helmet>
-                <title>Blog | Echelon Industries, Fire Safety & Industrial Insights</title>
-                <meta name="description" content="Expert insights on fire protection systems, HVACR, industrial safety, elevators, and the latest industry trends from Echelon Industries." />
-                <meta name="keywords" content="fire protection blog, industrial safety, HVACR, fire fighting systems, elevators Pakistan, Echelon Industries" />
-                <link rel="canonical" href="https://echelonindustries.net/blog" />
-                <meta property="og:type" content="website" />
-                <meta property="og:title" content="Blog | Echelon Industries" />
-                <meta property="og:description" content="Expert insights on fire protection, HVACR, industrial safety, and the latest industry trends." />
-                <meta property="og:url" content="https://echelonindustries.net/blog" />
-                <meta property="og:site_name" content="Echelon Industries" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Blog | Echelon Industries" />
-                <meta name="twitter:description" content="Expert insights on fire protection, HVACR, and industrial safety." />
-                <script type="application/ld+json">{JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "Blog",
-                    "name": "Echelon Industries Blog",
-                    "description": "Expert insights on fire protection systems, HVACR, industrial safety, and the latest industry trends.",
-                    "url": "https://echelonindustries.net/blog",
-                    "publisher": {
-                        "@type": "Organization",
-                        "name": "Echelon Industries",
-                        "url": "https://echelonindustries.net",
-                    }
-                })}</script>
-            </Helmet>
+            <Seo
+                title="Fire Safety, Lift & HVACR Blog | Echelon Industries"
+                description="Practical guidance on fire protection, lifts, HVACR and industrial safety for building owners and engineers in Pakistan."
+                path="/blog"
+                schemaType="Blog"
+            />
 
             <CustomHero
                 title="INSIGHTS & BLOG UPDATES"
                 highlightWord="BLOG"
-                description="Expert perspectives on fire protection, industrial safety, HVACR, and innovation from the Echelon Industries team."
+                description="Practical guidance on fire protection, lifts, HVACR and industrial safety in Pakistan."
                 showButton={false}
             />
 
             <section className="bg-white min-h-screen">
-                <div className="container mx-auto px-5 md:px-10 lg:px-20 xl:px-32 py-16 md:py-24">
+                <div className="container mx-auto page-gutter py-16 md:py-24">
 
                     {loading && (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -132,7 +116,7 @@ export default function Blog() {
                                     </div>
                                     <div className="flex flex-col gap-4">
                                         <PostMeta post={featured} />
-                                        <h2 className="text-3xl md:text-4xl font-black text-secondary leading-tight group-hover:text-primary transition-colors duration-300">
+                                        <h2 className="text-3xl md:text-4xl font-black text-secondary leading-tight group-hover:text-primary-deep transition-colors duration-300">
                                             {featured.title}
                                         </h2>
                                         {featured.excerpt && (
@@ -140,7 +124,7 @@ export default function Blog() {
                                                 {featured.excerpt}
                                             </p>
                                         )}
-                                        <span className="inline-flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all duration-200">
+                                        <span className="inline-flex items-center gap-2 text-primary-deep font-semibold group-hover:gap-3 transition-all duration-200">
                                             Read Article <ArrowRight className="w-4 h-4" />
                                         </span>
                                     </div>
@@ -170,6 +154,7 @@ export default function Blog() {
                     )}
                 </div>
             </section>
+            <CtaBanner />
         </>
     );
 }
@@ -188,7 +173,7 @@ function PostMeta({ post }: { post: BlogPost }) {
                 </span>
             )}
             {post.category && (
-                <span className="flex items-center gap-1 text-primary font-semibold uppercase tracking-wide">
+                <span className="flex items-center gap-1 text-primary-deep font-semibold uppercase tracking-wide">
                     <Tag className="w-3.5 h-3.5" />
                     {post.category}
                 </span>
@@ -205,6 +190,8 @@ function PostCard({ post }: { post: BlogPost }) {
                     <img
                         src={post.coverImageUrl}
                         alt={post.title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                 ) : (
@@ -221,7 +208,7 @@ function PostCard({ post }: { post: BlogPost }) {
                 )}
             </div>
             <PostMeta post={post} />
-            <h3 className="text-xl font-bold text-secondary mt-3 mb-2 leading-tight group-hover:text-primary transition-colors duration-300 line-clamp-2">
+            <h3 className="text-xl font-bold text-secondary mt-3 mb-2 leading-tight group-hover:text-primary-deep transition-colors duration-300 line-clamp-2">
                 {post.title}
             </h3>
             {post.excerpt && (
@@ -229,7 +216,7 @@ function PostCard({ post }: { post: BlogPost }) {
                     {post.excerpt}
                 </p>
             )}
-            <span className="inline-flex items-center gap-1.5 text-primary text-sm font-semibold mt-4 group-hover:gap-2.5 transition-all duration-200">
+            <span className="inline-flex items-center gap-1.5 text-primary-deep text-sm font-semibold mt-4 group-hover:gap-2.5 transition-all duration-200">
                 Read More <ArrowRight className="w-3.5 h-3.5" />
             </span>
         </Link>

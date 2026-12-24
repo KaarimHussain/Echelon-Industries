@@ -13,32 +13,77 @@
     AddType font/woff2 .woff2
     AddType image/svg+xml .svg
     AddType image/webp .webp
+    AddType application/manifest+json .webmanifest
 </IfModule>
 
 # ----------------------------------
-# SPA Routing (React Router support)
+# Page addresses
 # ----------------------------------
-# Redirect all non-file, non-directory requests to index.html
-# so React Router can handle client-side navigation.
+# The build writes real HTML for each page into /_pages (see scripts/prerender.mjs).
 
-Options -MultiViews
+Options -MultiViews -Indexes
 RewriteEngine On
 
-# Force HTTPS
+# One address for the whole site: https, without www
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Remove www (optional — remove these 2 lines if you want to keep www)
-# RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
-# RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+# Old addresses
+RewriteRule ^dummy\.pdf$ /echelon-industries-company-profile.pdf [L,R=301]
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^ / [L,R=301]
 
-# Serve existing files and directories directly
-RewriteCond %{REQUEST_FILENAME} -f [OR]
-RewriteCond %{REQUEST_FILENAME} -d
+# Product ranges used to be /products?category=Name
+RewriteCond %{QUERY_STRING} (?:^|&)category=Fire(?:%20|\+)Pumps [NC]
+RewriteRule ^products/?$ /products/fire-pumps [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} (?:^|&)category=Automatic(?:%20|\+)Sprinklers [NC]
+RewriteRule ^products/?$ /products/automatic-sprinklers [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} (?:^|&)category=Fire(?:%20|\+)Cabinets [NC]
+RewriteRule ^products/?$ /products/fire-cabinets-and-hoses [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} (?:^|&)category=Fire(?:%20|\+)Extinguishers [NC]
+RewriteRule ^products/?$ /products/fire-extinguishers [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} (?:^|&)category=Valves [NC]
+RewriteRule ^products/?$ /products/valves [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} (?:^|&)category=Fire(?:%20|\+)Detection [NC]
+RewriteRule ^products/?$ /products/fire-alarm-systems [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} (?:^|&)category=Fire(?:%20|\+)Doors [NC]
+RewriteRule ^products/?$ /products/fire-doors [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} (?:^|&)category=Extinguishing(?:%20|\+)System [NC]
+RewriteRule ^products/?$ /products/fire-suppression-systems [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} (?:^|&)category=Foam(?:%20|\+)System [NC]
+RewriteRule ^products/?$ /products/foam-systems [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} (?:^|&)category=Lifts(?:%20|\+)and(?:%20|\+)Elevators [NC]
+RewriteRule ^products/?$ /products/lifts-and-elevators [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} (?:^|&)category=Personal(?:%20|\+)Protective(?:%20|\+)Equipment [NC]
+RewriteRule ^products/?$ /products/personal-protective-equipment [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} (?:^|&)category=MS(?:%20|\+)Pipes [NC]
+RewriteRule ^products/?$ /products/ms-pipes [L,R=301,QSD]
+
+# /about/ becomes /about
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [L,R=301]
+
+# The storage folder is not an address of its own
+RewriteCond %{REQUEST_URI} !^/404\.html$
+RewriteCond %{THE_REQUEST} \s/_pages/
+RewriteRule ^ - [L,R=404]
+
+# Files that exist, and the home page
+RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^ - [L]
+RewriteRule ^$ index.html [L]
 
-# Fallback all other routes to index.html
-RewriteRule ^ index.html [QSA,L]
+# Prerendered pages
+RewriteCond %{DOCUMENT_ROOT}/_pages/$1.html -f
+RewriteRule ^(.+)$ _pages/$1.html [L]
+
+# Articles published after the last build load in the browser
+RewriteRule ^blog/[\w-]+$ _pages/_app.html [L]
+
+# Everything else does not exist
+RewriteRule ^ - [L,R=404]
 
 # ----------------------------------
 # Gzip / Brotli Compression
@@ -116,5 +161,5 @@ RewriteRule ^ index.html [QSA,L]
 # ----------------------------------
 # Custom Error Pages
 # ----------------------------------
-ErrorDocument 404 /index.html
-ErrorDocument 403 /index.html
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html

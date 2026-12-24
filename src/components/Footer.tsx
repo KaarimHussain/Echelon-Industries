@@ -1,174 +1,202 @@
+import { useRef, useState, type FormEvent } from "react";
+import { useInView } from "framer-motion";
+import { ArrowRight, ArrowUp } from "lucide-react";
 import { Link } from "react-router-dom";
-import LogoImage from "@/assets/imgs/logo.png"; // Adjust path as needed
-import { Email } from "./Content";
-import { toast } from "sonner"
-import { useState } from "react";
+import { toast } from "sonner";
+import { WORDMARK_PATHS } from "@/lib/logo-paths";
+import { categoryPath } from "@/data/ProductCategories";
+import { locations } from "@/data/Locations";
+import { cn } from "@/lib/utils";
+import { Email, PhoneNumber, SecondaryPhoneNumber, SocialLinks } from "./Content";
+import Logo from "./Logo";
+import { Reveal } from "./Motion";
 
-// Footer Menu Data - easily replaceable
-const footerMenuData = {
-    mainMenu: [
-        { title: "Home", link: "/" },
-        { title: "About Us", link: "/about" },
-        { title: "Products", link: "/products" },
-    ],
-    secondaryMenu: [
-        { title: "Our Projects", link: "/projects" },
-        { title: "Blog", link: "/blog" },
-        { title: "Contact Us", link: "/contact" }
-    ]
-};
+const MENUS = [
+    {
+        title: "Main Menu",
+        links: [
+            { title: "Home", link: "/" },
+            { title: "About Us", link: "/about" },
+            { title: "Industries", link: "/industries" },
+            { title: "Our Brands", link: "/brands" },
+            { title: "Our Projects", link: "/projects" },
+            { title: "Blog", link: "/blog" },
+            { title: "Contact Us", link: "/contact" },
+        ],
+    },
+    {
+        title: "Products",
+        links: [
+            { title: "All Products", link: "/products" },
+            { title: "Fire Pumps", link: categoryPath("Fire Pumps") },
+            { title: "Valves", link: categoryPath("Valves") },
+            { title: "Lifts & Elevators", link: categoryPath("Lifts and Elevators") },
+            { title: "MS Pipes", link: categoryPath("MS Pipes") },
+        ],
+    },
+    {
+        title: "Locations",
+        links: [
+            ...locations.map(({ city, slug }) => ({ title: city, link: `/locations/${slug}` })),
+            { title: "All Cities", link: "/locations" },
+        ],
+    },
+];
 
-export default function Footer() {
-    const currentYear = new Date().getFullYear();
-    const [emailInput, setEmailInput] = useState<string | null>();
+const linkClass = "group/link relative inline-block text-white outline-none transition-colors duration-300 hover:text-primary focus-visible:text-primary";
 
-    const handleSubscribe = (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        const formData = new FormData(e.currentTarget);
-        const email = formData.get('email');
-        console.log('Subscribe email:', email);
-        // Add your subscription logic here
-    };
+/** Line that draws itself under a footer link on hover. */
+function LinkLine() {
+    return <span className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-primary transition-[scale] duration-300 group-hover/link:scale-x-100 group-focus-visible/link:scale-x-100" />;
+}
 
-    const onEmailSubscribe = (e: any) => {
-        e.preventDefault();
+function Newsletter() {
+    const [email, setEmail] = useState("");
+    const [error, setError] = useState("");
 
-        // Check for empty input
-        if (!emailInput || emailInput.trim() === "") {
-            toast("Input box cannot be empty");
+    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        const address = email.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+            setError("Enter an email address like name@company.com.");
             return;
         }
-
-        // Email validation (basic pattern)
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailPattern.test(emailInput.trim())) {
-            toast("Please enter a valid email address");
-            return;
-        }
-
-        setEmailInput("");
-        toast("Email has been subscribed successfully!");
+        // Same approach as the contact form: the visitor's email app sends the request.
+        const body = `Please add ${address} to the Echelon Industries newsletter.`;
+        window.location.href = `mailto:${Email}?subject=${encodeURIComponent("Newsletter subscription")}&body=${encodeURIComponent(body)}`;
+        toast(`Press send in your email app to subscribe. If nothing opened, email ${Email}.`);
+        setEmail("");
     }
 
     return (
-        <footer className="w-full bg-secondary text-white">
-            <div className="container mx-auto px-5 md:px-10 lg:px-25 xl:px-35 py-10 md:py-16">
-                {/* Main Footer Content */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 lg:gap-16">
-                    {/* Logo and Description */}
-                    <div className="flex flex-col gap-5">
-                        <div className="w-48 md:w-56">
-                            <img
-                                src={LogoImage}
-                                alt="Echelon Industries Logo"
-                                className="w-full h-auto"
-                            />
-                        </div>
-                        <p className="text-sm md:text-base text-gray-300 leading-relaxed">
-                            Empowering industries with cutting edge fire protection systems, automation, and safety solutions to secure your operations and drive excellence. Echelon Industries is your partner in reliability, innovation, and industrial success.
-                        </p>
-                    </div>
+        <form noValidate onSubmit={handleSubmit}>
+            <label htmlFor="footer-email" className="text-lg font-bold text-white">Newsletter</label>
+            <p className="mt-2 max-w-[46ch] leading-relaxed text-white/80">
+                Our latest innovations, industry insights, and exclusive offers, sent to your inbox.
+            </p>
+            <div className="mt-6 flex border-b-2 border-white/30 transition-colors duration-300 focus-within:border-primary">
+                <input
+                    id="footer-email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="Your email address"
+                    value={email}
+                    maxLength={150}
+                    aria-invalid={Boolean(error)}
+                    aria-describedby={error ? "footer-email-error" : undefined}
+                    onChange={(event) => { setEmail(event.target.value); setError(""); }}
+                    className="h-14 min-w-0 flex-1 bg-transparent text-lg text-white outline-none placeholder:text-white/60"
+                />
+                <button type="submit" className="group flex cursor-pointer items-center gap-2 pl-4 font-bold text-primary outline-none transition-colors hover:text-white focus-visible:text-white">
+                    Subscribe <ArrowRight className="size-5 transition-[translate] duration-300 group-hover:translate-x-1" />
+                </button>
+            </div>
+            {error && <p id="footer-email-error" className="mt-2 text-sm font-medium text-white">{error}</p>}
+        </form>
+    );
+}
 
-                    {/* Newsletter Section */}
-                    <div className="flex flex-col gap-5">
-                        <h3 className="text-xl md:text-2xl font-bold">
-                            Newsletter
-                        </h3>
-                        <p className="text-sm md:text-base text-gray-300">
-                            Stay updated with our latest innovations, industry insights, and exclusive offers. Subscribe to our newsletter and never miss important updates from Echelon Industries.
+/** The company name across the full page width. Letters rise in turn and light up under the pointer. */
+function Watermark() {
+    const ref = useRef<HTMLDivElement>(null);
+    const shown = useInView(ref, { once: true, amount: 0.3 });
+
+    return (
+        <div ref={ref} aria-hidden="true" className="overflow-clip px-3 md:px-6">
+            <svg viewBox="484 13 1127 128" className="block w-full">
+                {WORDMARK_PATHS.map((d, index) => (
+                    <path
+                        key={d}
+                        d={d}
+                        fillRule="evenodd"
+                        style={{ transitionDelay: shown ? `${index * 70}ms, 0ms` : undefined }}
+                        className={cn(
+                            "fill-white/10 transition-[translate,fill] duration-[900ms,300ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:fill-primary motion-reduce:transition-none",
+                            !shown && "translate-y-[160px]",
+                        )}
+                    />
+                ))}
+            </svg>
+        </div>
+    );
+}
+
+export default function Footer() {
+    return (
+        <footer className="relative w-full overflow-clip border-t-8 border-primary bg-secondary text-white">
+            <div className="container mx-auto page-gutter pt-16 md:pt-24">
+                <Reveal className="grid gap-12 lg:grid-cols-12 lg:items-end">
+                    <p className="text-balance text-5xl font-bold leading-none tracking-tight md:text-7xl lg:col-span-7">
+                        Powering projects <span className="text-primary">forward</span>
+                    </p>
+                    <div className="lg:col-span-5"><Newsletter /></div>
+                </Reveal>
+
+                <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-12 border-t border-white/20 pt-12 md:mt-20 lg:grid-cols-12">
+                    <div className="col-span-2 lg:col-span-3">
+                        <Logo variant="light" className="h-12" />
+                        <p className="mt-6 max-w-[42ch] leading-relaxed text-white/80">
+                            Fire fighting systems, lifts, HVACR and pipework for buildings and factories across Pakistan.
                         </p>
-                        <form onSubmit={handleSubscribe} className="flex flex-col gap-3">
-                            <div className="relative">
-                                <input
-                                    type="email"
-                                    name="email"
-                                    placeholder="Email"
-                                    required
-                                    onChange={e => setEmailInput(e.target.value)}
-                                    className="w-full bg-transparent border-b-2 border-gray-500 focus:border-primary outline-none text-white placeholder-gray-400 py-3 pr-24 transition-colors"
-                                />
-                                <button
-                                    onClick={onEmailSubscribe}
-                                    type="submit"
-                                    className="absolute right-0 top-1/2 -translate-y-1/2 text-primary hover:text-primary/80 font-semibold transition-colors"
+                        <div className="mt-7 flex gap-3">
+                            {SocialLinks.map(({ label, icon: Icon, link }) => (
+                                <a
+                                    key={label}
+                                    href={link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={label}
+                                    className="flex size-11 items-center justify-center border border-white/30 transition-colors duration-300 hover:border-primary hover:bg-primary hover:text-secondary"
                                 >
-                                    Subscribe
-                                </button>
-                            </div>
-                        </form>
+                                    <Icon className="size-5" />
+                                </a>
+                            ))}
+                        </div>
                     </div>
 
-                    {/* Main Menu Section */}
-                    <div className="flex flex-col md:flex-row gap-8 md:gap-12">
-                        <div className="flex flex-col gap-4">
-                            <h3 className="text-xl md:text-2xl font-bold">
-                                Main Menu
-                            </h3>
-                            <nav className="flex flex-col gap-3">
-                                {footerMenuData.mainMenu.map((item, index) => (
-                                    <Link
-                                        key={index}
-                                        to={item.link}
-                                        className="text-sm md:text-base text-gray-300 hover:text-primary transition-colors"
-                                    >
-                                        {item.title}
-                                    </Link>
+                    {MENUS.map((menu) => (
+                        <nav key={menu.title} aria-label={`Footer: ${menu.title}`} className="lg:col-span-2">
+                            <h3 className="mb-5 font-bold text-primary">{menu.title}</h3>
+                            <ul className="space-y-3">
+                                {menu.links.map((item) => (
+                                    <li key={item.title}>
+                                        <Link to={item.link} className={linkClass}>{item.title}<LinkLine /></Link>
+                                    </li>
                                 ))}
-                            </nav>
-                        </div>
+                            </ul>
+                        </nav>
+                    ))}
 
-                        <div className="flex flex-col gap-4">
-                            <h3 className="text-xl md:text-2xl font-bold opacity-0 md:opacity-100">
-                                &nbsp;
-                            </h3>
-                            <nav className="flex flex-col gap-3">
-                                {footerMenuData.secondaryMenu.map((item, index) => (
-                                    <Link
-                                        key={index}
-                                        to={item.link}
-                                        className="text-sm md:text-base text-gray-300 hover:text-primary transition-colors"
-                                    >
-                                        {item.title}
-                                    </Link>
-                                ))}
-                            </nav>
-                        </div>
+                    <div className="col-span-2 lg:col-span-3">
+                        <h3 className="mb-5 font-bold text-primary">Contact</h3>
+                        <ul className="space-y-3">
+                            <li><a href={`mailto:${Email}`} className={cn(linkClass, "break-all")}>{Email}<LinkLine /></a></li>
+                            <li><a href="tel:+922135801075" className={linkClass}>{PhoneNumber}<LinkLine /></a></li>
+                            <li><a href="tel:+923074441083" className={linkClass}>{SecondaryPhoneNumber}<LinkLine /></a></li>
+                            <li>
+                                <address className="max-w-[32ch] not-italic leading-relaxed text-white/80">
+                                    201, 16-C, lane-12, Khayaban e Ittehad, Phase II Ext, DHA, Karachi-75500, Pakistan
+                                </address>
+                            </li>
+                        </ul>
                     </div>
                 </div>
 
-                {/* Divider */}
-                <div className="w-full h-px bg-gray-700 my-8 md:my-10"></div>
-
-                {/* Bottom Footer */}
-                <div className="flex flex-col md:flex-row justify-center items-center gap-4">
-                    <p className="text-sm md:text-base text-gray-400 text-center md:text-left">
-                        {currentYear} All Rights Reserved By{" "}
-                        <a
-                            href={`mailto:${Email}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-primary hover:text-primary/80 transition-colors font-semibold"
-                        >
-                            Echelon Industries
-                        </a>
-                    </p>
-                    {/* <div className="flex flex-row gap-4 md:gap-6">
-                        <Link
-                            to="/privacy-policy"
-                            className="text-sm md:text-base text-gray-400 hover:text-primary transition-colors"
-                        >
-                            Privacy Policy
-                        </Link>
-                        <span className="text-gray-600">|</span>
-                        <Link
-                            to="/terms-conditions"
-                            className="text-sm md:text-base text-gray-400 hover:text-primary transition-colors"
-                        >
-                            Terms & Conditions
-                        </Link>
-                    </div> */}
+                <div className="mt-14 flex items-center justify-between gap-6 border-t border-white/20 py-7">
+                    <p className="text-white/80">{new Date().getFullYear()} All Rights Reserved By Echelon Industries</p>
+                    <button
+                        type="button"
+                        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                        className="group flex shrink-0 cursor-pointer items-center gap-3 font-bold outline-none transition-colors hover:text-primary focus-visible:text-primary"
+                    >
+                        <span className="max-md:sr-only">Back to top</span>
+                        <span className="flex size-11 items-center justify-center bg-primary text-secondary">
+                            <ArrowUp className="size-5 transition-[translate] duration-300 group-hover:-translate-y-1" />
+                        </span>
+                    </button>
                 </div>
             </div>
+            <Watermark />
         </footer>
     );
 }

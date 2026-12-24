@@ -1,80 +1,39 @@
-import { motion } from "framer-motion";
-import AboutUsImage from "@/assets/imgs/AboutUsBackground.png";
-import Quotes from "@/assets/imgs/Quotes.png";
-import { Button } from "./ui/button";
 import { Link } from "react-router-dom";
+import AboutUsImage from "@/assets/imgs/AboutUsBackground.webp";
+import { ImageReveal, Reveal } from "@/components/Motion";
+
+const points = [
+    { title: "Core Focus", text: "Fire safety, lifts, HVACR and automation." },
+    { title: "Expert Delivery", text: "Design, supply, installation and maintenance by one team." },
+    { title: "Consultative Approach", text: "We work with you from concept to commissioning." },
+    { title: "Quality Commitment", text: "Equipment from established international manufacturers." },
+];
 
 export default function AboutUs() {
     return (
-        <section
-            className="min-h-[70vh] w-full bg-secondary bg-center bg-cover"
-            style={{
-                backgroundImage: `url(${AboutUsImage})`,
-            }}
-        >
-            <div className="container mx-auto pt-10 md:pt-20 px-5 md:px-10 lg:px-25 xl:px-35 relative">
-                {/* Desktop (md+) positioned box */}
-                <div className="hidden md:block">
-                    <motion.div 
-                        initial={{ opacity: 0, scale: 0.9, y: 30 }}
-                        whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
-                        className="absolute right-15 -bottom-120"
-                    >
-                        <div className="bg-primary p-10 flex flex-col justify-center gap-3 max-w-xl rounded-lg shadow-lg">
-                            <img src={Quotes} className="h-10 w-10 object-center object-cover mb-5" alt="" />
-                            <h2 className="text-2xl text-primary-foreground font-montserrat font-bold uppercase">
-                                Echelon Industries
-                            </h2>
-                            <div className="text-primary-foreground space-y-4">
-                                <div className="flex items-start gap-3">
-                                    <div className="w-1.5 h-1.5 rounded-full bg-primary-foreground mt-2 shrink-0"></div>
-                                    <p><span className="font-bold text-lg">Core Focus:</span> Safety, automation, and reliability in industrial solutions.</p>
-                                </div>
-                                <div className="flex items-start gap-3">
-                                    <div className="w-1.5 h-1.5 rounded-full bg-primary-foreground mt-2 shrink-0"></div>
-                                    <p><span className="font-bold text-lg">Expert Delivery:</span> Cutting edge fire protection and world class safety equipment.</p>
-                                </div>
-                                <div className="flex items-start gap-3">
-                                    <div className="w-1.5 h-1.5 rounded-full bg-primary-foreground mt-2 shrink-0"></div>
-                                    <p><span className="font-bold text-lg">Consultative Approach:</span> Hands on partnership from concept to commissioning.</p>
-                                </div>
-                                <div className="flex items-start gap-3">
-                                    <div className="w-1.5 h-1.5 rounded-full bg-primary-foreground mt-2 shrink-0"></div>
-                                    <p><span className="font-bold text-lg">Quality Commitment:</span> Exceeding industry standards through innovation and integrity.</p>
-                                </div>
+        <section className="w-full bg-white py-20 md:py-28">
+            <div className="container mx-auto grid page-gutter lg:grid-cols-12 lg:items-center">
+                <ImageReveal
+                    src={AboutUsImage}
+                    alt="Pipework inside an industrial plant room"
+                    className="h-72 md:h-[440px] lg:col-start-1 lg:col-end-9 lg:row-start-1 lg:h-[640px]"
+                />
+                <Reveal delay={0.25} className="relative z-10 mx-4 -mt-14 bg-secondary p-8 md:mx-10 md:p-12 lg:col-start-7 lg:col-end-13 lg:row-start-1 lg:mx-0 lg:mt-0">
+                    <span className="absolute -top-2 left-0 h-2 w-1/3 bg-primary" />
+                    <h2 className="text-3xl font-bold leading-tight tracking-tight text-white md:text-5xl">Why clients choose Echelon Industries</h2>
+                    <dl className="mt-8 divide-y divide-white/20 border-y border-white/20">
+                        {points.map((point) => (
+                            <div key={point.title} className="grid gap-1 py-4 md:grid-cols-[11rem_1fr] md:gap-6">
+                                <dt className="font-bold text-primary">{point.title}</dt>
+                                <dd className="leading-relaxed text-white">{point.text}</dd>
                             </div>
-                            <div className="mt-5">
-                                <Link to={"/about"}>
-                                    <Button variant={"secondary"}>
-                                        Read More
-                                    </Button>
-                                </Link>
-                            </div>
-                        </div>
-                        <div className="bg-secondary p-7"></div>
-                    </motion.div>
-                </div>
-                {/* Mobile: stack with spacing */}
-                <div className=" md:hidden w-full flex justify-center">
-                    <motion.div 
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                        className="bg-primary p-5 flex flex-col justify-center gap-3 w-full max-w-md rounded-lg shadow-lg mt-10 mb-5"
-                    >
-                        <img src={Quotes} className="h-8 w-8 object-center object-cover mb-3" alt="" />
-                        <h2 className="text-xl text-primary-foreground font-montserrat font-bold uppercase">
-                            Echelon Industries
-                        </h2>
-                        <p className="text-primary-foreground text-sm">
-                            Echelon Industries is a leading provider of industrial solutions focusing on safety, automation, and reliability. We deliver cutting edge fire protection, automation, and safety equipment to help businesses operate securely and efficiently.
-                        </p>
-                    </motion.div>
-                </div>
+                        ))}
+                    </dl>
+                    <Link to="/about" className="mt-8 inline-block bg-primary px-7 py-3.5 font-bold text-secondary transition-colors duration-300 hover:bg-white hover:text-secondary active:translate-y-px">
+                        About Our Company
+                    </Link>
+                </Reveal>
             </div>
         </section>
     );
-}
+}
